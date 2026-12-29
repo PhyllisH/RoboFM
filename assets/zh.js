@@ -1,8 +1,8 @@
 // Chinese version. Each English text on the page maps to its translation.
 // If the English in index.html changes, update the matching line here, or that text stays in English.
 window.ZH = {
-  "A <b>3B-active</b> robot model that looks, thinks, acts, and tries again when it gets it wrong.":
-    "一个仅激活 <b>3B</b> 参数的机器人模型：<span class=\"keep\">会看、会想、会动手，</span><span class=\"keep\">做错了会再试一次。</span>",
+  "A <b>3B-active</b> robot model that reasons through unseen tasks, with closed-loop failure recovery.":
+    "<b>3B</b> 激活 RoboRFM 用 3.85 小时演示合成训练轨迹，<span class=\"keep\">RoboDojo 逼近 GPT-6 Astra，</span><span class=\"keep\">OOD 泛化暴涨 23.07</span>",
   "That loop of looking, reasoning and acting is what most robot datasets leave out. They record how the arm moved, and rarely why. We built <strong>RoboRFM-A2T</strong> (Action-to-Trajectory), a pipeline that reconstructs the missing decisions from existing demonstrations, and used it to train <strong>RoboRFM</strong>, an open-weight robot foundation model.":
     "大多数机器人数据集缺的，正是这种“观测—推理—执行”的闭环。它们记录了机械臂怎么动，却很少说明为什么这样动。我们开发了 <strong>RoboRFM-A2T</strong>（Action-to-Trajectory），从现有演示中还原缺失的决策过程，并用它训练出开放权重的机器人基础模型 <strong>RoboRFM</strong>。",
   "Asked for a book related to a film starring Anne Hathaway, the model <button class=\"jump\" data-j=\"books,5.5\">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class=\"jump\" data-j=\"weigh,4\">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class=\"jump\" data-j=\"drawer,6.5\">why it would be told to close the drawer</button> if the tool stayed on top.":
