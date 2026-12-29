@@ -209,17 +209,22 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .ground{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:center;margin-top:14px}
 .ground dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:0;font-size:17px;line-height:1.35}
 .ground dt{color:var(--soft)}.ground dd{margin:0}
-.chain{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 20px;margin-top:14px}
-.chain .two{grid-column:1/-1}
+.chain{display:grid;grid-template-columns:353fr 110fr 110fr 110fr;gap:12px;margin-top:10px}
 .pairs{display:grid;grid-template-columns:42% 1fr}
-.chain p{margin:8px 0 0;font-size:16px;line-height:1.4}
-.chain code{display:block;font-size:13px;color:var(--blue)}
-.chain>div:not(.two) img{aspect-ratio:8/5;object-fit:cover}
-.poses{aspect-ratio:8/5;display:grid;align-content:center;gap:4px;background:var(--panel);border-radius:5px;padding:0 16px!important;font-size:17px;line-height:1.4;color:var(--soft)}
-.poses li::before{content:"✓";margin-right:9px}
+.chain p{margin:6px 0 0;font-size:14px;line-height:1.35}
+.chain code{display:block;font-size:12px;color:var(--blue)}
+.chain>div:not(.two) img{aspect-ratio:11/7;object-fit:cover}
+.poses{aspect-ratio:11/7;display:grid;align-content:center;background:var(--panel);border-radius:5px;padding:0 0 0 10px!important;font-size:14px;line-height:1.4;color:var(--soft)}
+.poses li::before{content:"✓";margin-right:6px}
 .poses .ok{color:var(--blue);font-weight:600}
 .a2t blockquote{margin:14px 0 0;padding:16px 20px;background:#e4ecf6;border-radius:6px;font-size:19px;line-height:1.45}
-@media(max-width:600px){.a2t>ol>li{display:block}.a2t>ol>li>p{margin-left:24px}.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.chain{grid-template-columns:1fr 1fr}.poses{aspect-ratio:auto;font-size:16px;padding:7px 12px!important;gap:0}.pairs{gap:0 12px}.a2t .told{font-size:20px}}
+@media(max-width:740px){.chain{grid-template-columns:repeat(3,1fr);gap:14px 10px}.chain .two{grid-column:1/-1}.pairs{gap:0 10px}}
+.casa .run{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.casa video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:var(--panel)}
+.casa .run p{margin:10px 0 0;font-size:17px;line-height:1.45}
+.casa .run b{display:block;font-weight:600}
+@media(max-width:480px){.casa .run{gap:12px}.casa .run p{font-size:16px}}
+@media(max-width:600px){.a2t>ol>li{display:block}.a2t>ol>li>p{margin-left:24px}.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.a2t .told{font-size:20px}}
 .mixrow{display:grid;grid-template-columns:260px 1fr;gap:28px 48px;align-items:center}
 .mix svg{display:block;width:100%;height:auto}
 .mix path{stroke:var(--bg);stroke-width:1;stroke-linejoin:round}
@@ -243,9 +248,9 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
     <li><h4>Tool chain reconstruction</h4><p>Add the calls an agent would need, using the red tip as a reference.</p>
       <div class="chain">
         <div class="two"><img src="assets/img/a2t-step-measure.png" width="1400" height="278" alt="A crop around the red T, then its left tip matched in the head and wrist views to give one 3D point."><div class="pairs"><p><code>crop_camera</code>3× crop</p><p><code>triangulate_batch</code>(0.256, −0.032, 0.010) m</p></div></div>
-        <div><ul class="poses"><li>Low</li><li class="ok">Low + turn</li><li>High</li></ul><p><code>check_tcp_pose_<wbr>reachable</code>Right arm, all 3 reachable</p></div>
+        <div><ul class="poses"><li>Low</li><li class="ok">Low + turn</li><li>High</li></ul><p><code>check_tcp_pose_<wbr>reachable</code>All 3 reachable</p></div>
         <div><img src="assets/img/a2t-step-place.jpg" width="640" height="400" alt="The right arm releases the blue T beside the red T."><p><code>act_batch × 2</code>Place and release</p></div>
-        <div><img src="assets/img/a2t-step-check.jpg" width="640" height="400" alt="Right wrist view of the blue T lying on the table."><p><code>observation_batch</code>Check the result</p></div>
+        <div><img src="assets/img/a2t-step-check.jpg" width="640" height="400" alt="Right wrist view of the blue T lying on the table."><p><code>observation_<wbr>batch</code>Check the result</p></div>
       </div></li>
     <li><h4>Reasoning synthesis</h4><p>Write the thought before each call, from the task, views and earlier results only.</p>
       <blockquote>The red T has moved. I’ll match its <strong>left tip</strong> in the head and wrist views. … I’ll <strong>turn and lower</strong> the blue T. I’ll <strong>open the jaws</strong> …</blockquote></li>
@@ -294,6 +299,13 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
   <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:var(--mute)"></i>Base model (Qwen4-35A3)</span><span><i style="--c:var(--ink)"></i>GPT-6 Astra <span style="color:var(--soft)">(RoboDojo only)</span></span></div>
   <div id="base"></div>
   <figcaption>Task success rate (%), with RoboRFM’s gain over the base model in percentage points beside each benchmark. RoboRFM and its base use the same harness and the same number of episodes in each row. The GPT-6 Astra bar is its published 20.4% under the official RoboDojo protocol. The mobile gain is a single episode. On RoboDojo, 24 of RoboRFM’s 42 episodes have been evaluated; the other 18 count as failures.</figcaption>
+</figure>
+<figure class="casa">
+  <div class="run">
+    <div><video src="assets/video/casa-blender.mp4" poster="assets/img/casa-blender.jpg" width="512" height="512" muted loop playsinline controls preload="metadata" aria-label="Simulated kitchen: the arm picks food up from the counter and drops it into a blender"></video><p><b>Non-mobile</b>Move food from the counter to the blender.</p></div>
+    <div><video src="assets/video/casa-fridge.mp4" poster="assets/img/casa-fridge.jpg" width="512" height="512" muted loop playsinline controls preload="metadata" aria-label="Simulated kitchen: the robot drives its base to an open fridge and pushes the door shut"></video><p><b>Mobile</b>Drive to the fridge and push the door shut.</p></div>
+  </div>
+  <figcaption>RoboRFM in RoboCasa kitchens it never trained on, with one successful run of each kind.</figcaption>
 </figure>
 <section class="small" aria-labelledby="agents-title">
   <h3 id="agents-title"><strong>3B</strong> <span>active parameters are enough for RoboRFM to outperform previous 27B robot-use agents</span></h3>
@@ -454,7 +466,7 @@ caption();hero.addEventListener('timeupdate',caption);hero.addEventListener('see
 for(const n of['play','pause'])hero.addEventListener(n,()=>{$('hold').textContent=hero.paused?'Play':'Pause'});
 $('hold').textContent=still?'Play':'Pause';
 $('hold').onclick=()=>{hero.paused?hero.play().catch(()=>{}):hero.pause()};
-auto(hero,.2);
+auto(hero,.2);for(const v of document.querySelectorAll('.casa video'))auto(v,.4);
 
 // Film
 const film=$('film');

@@ -15,12 +15,12 @@ window.ZH = {
     "<strong>把蓝色 T 放到红色 T 原来的位置</strong>",
   "<code>crop_camera</code>3× crop":
     "<code>crop_camera</code>放大 3 倍",
-  "<code>check_tcp_pose_<wbr>reachable</code>Right arm, all 3 reachable":
-    "<code>check_tcp_pose_<wbr>reachable</code>右臂，3 个位姿都可达",
+  "<code>check_tcp_pose_<wbr>reachable</code>All 3 reachable":
+    "<code>check_tcp_pose_<wbr>reachable</code>3 个位姿都可达",
   "<code>act_batch × 2</code>Place and release":
     "<code>act_batch × 2</code>放下并松开",
-  "<code>observation_batch</code>Check the result":
-    "<code>observation_batch</code>检查结果",
+  "<code>observation_<wbr>batch</code>Check the result":
+    "<code>observation_<wbr>batch</code>检查结果",
   "The red T has moved. I’ll match its <strong>left tip</strong> in the head and wrist views. … I’ll <strong>turn and lower</strong> the blue T. I’ll <strong>open the jaws</strong> …":
     "红色 T 已经移动了。我要在头部和腕部画面里匹配它的<strong>左端</strong>。……我会<strong>转动并降低</strong>蓝色 T，再<strong>张开夹爪</strong>……",
   "Verify, mix and balance tokens, then fine-tune Qwen4-35A3 into <strong>RoboRFM</strong>.":
@@ -29,6 +29,10 @@ window.ZH = {
     "<strong>在 RoboDojo 上，RoboRFM 的成功率为 23.8%，也超过了 GPT-6 Astra 公布的 20.4%。</strong>训练轨迹来自 LIBERO、RoboTwin 和 RoboDojo，没有用过任何 RoboCasa 轨迹，因此 RoboCasa 是<strong>分布外（OOD）</strong>测试。RoboRFM 在 52 次非移动操作中成功了 <strong>23 次</strong>，基座模型为 16 次。移动任务还要求机器人移动底座，而训练轨迹里从未出现过底座控制。",
   "Out of distribution (OOD): <b>+13.4 points</b> over the base model":
     "分布外（OOD）：比基座模型高 <b>13.4 个百分点</b>",
+  "<b>Non-mobile</b>Move food from the counter to the blender.":
+    "<b>非移动操作</b>从台面抓起食材，放进搅拌机。",
+  "<b>Mobile</b>Drive to the fridge and push the door shut.":
+    "<b>移动操作</b>开到冰箱旁，把门推合。",
   "<strong>3B</strong> <span>active parameters are enough for RoboRFM to outperform previous 27B robot-use agents</span>":
     "<strong>3B</strong> <span>激活参数，就让 RoboRFM 超过了此前的 27B 机器人 Agent</span>",
   "RoboRFM scores higher than <strong>all three 27B agents</strong> on RoboDojo, RoboTwin and both RoboCasa splits.":
@@ -205,6 +209,8 @@ window.ZH = {
     "RoboCasa 移动",
   "Task success rate (%), with RoboRFM’s gain over the base model in percentage points beside each benchmark. RoboRFM and its base use the same harness and the same number of episodes in each row. The GPT-6 Astra bar is its published 20.4% under the official RoboDojo protocol. The mobile gain is a single episode. On RoboDojo, 24 of RoboRFM’s 42 episodes have been evaluated; the other 18 count as failures.":
     "任务成功率（%），每项评测旁标出 RoboRFM 比基座模型高出的百分点。同一行中，RoboRFM 和基座模型使用相同的 Harness 和测试次数。GPT-6 Astra 的 20.4% 为 RoboDojo 官方协议下的公布结果。移动任务只多成功 1 次。RoboDojo 的 42 次测试中，RoboRFM 目前完成了 24 次，其余 18 次按失败计算。",
+  "RoboRFM in RoboCasa kitchens it never trained on, with one successful run of each kind.":
+    "RoboRFM 在从未训练过的 RoboCasa 厨房中操作，两类任务各选一次成功的运行。",
   "3B of 35B active":
     "35B 中仅激活 3B",
   "Fast-RUA, PEAR, OpenETA":
@@ -311,6 +317,10 @@ window.ZH = {
     "右臂在红色 T 旁边松开蓝色 T。",
   "Right wrist view of the blue T lying on the table.":
     "右腕相机画面，蓝色 T 平放在桌上。",
+  "Simulated kitchen: the arm picks food up from the counter and drops it into a blender":
+    "仿真厨房：机械臂从台面抓起食材，放进搅拌机",
+  "Simulated kitchen: the robot drives its base to an open fridge and pushes the door shut":
+    "仿真厨房：机器人移动到打开的冰箱旁，把门推合",
   "RoboCasa success rate against demonstration hours. Measured: 30.8% for the base model and 44.2% for RoboRFM at 3.85 hours. An illustrative dashed curve continues to the roughly 30,000 hours available":
     "RoboCasa 成功率与演示时长的关系。实测：基座模型 30.8%，3.85 小时的 RoboRFM 为 44.2%。示意虚线延伸至约 3 万小时。",
   "“Find the book related to a movie starring Anne Hathaway. Pick it up and place it on the shelf.”":
