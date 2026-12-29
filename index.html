@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoboRFM project page</title>
-<meta name="claude:search" content="Project page for RoboRFM, an open-weight robot foundation model. Watch five real-robot videos step by step with the model's reasoning, read how action demonstrations become reasoning trajectories, and compare benchmark results in charts. Warm white research-blog layout with serif type.">
+<meta name="claude:search" content="Project page for RoboRFM, an open-weight robot foundation model. Watch five real-robot videos step by step with the model's reasoning, read how action demonstrations become reasoning trajectories, and compare benchmark results in charts. Warm white research-blog layout with serif type. Reads in English or Chinese, with a switch at the top right.">
 <meta name="description" content="RoboRFM is an open-weight robot foundation model trained by turning action demonstrations into agentic trajectories with reasoning.">
 <!-- Draft: remove this line when the page is ready for search engines -->
 <meta name="robots" content="noindex">
@@ -17,6 +17,8 @@
 <style>
 @font-face{font-family:Newsreader;src:url(assets/fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"DM Mono";src:url(assets/fonts/dm-mono.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url(assets/fonts/noto-serif-sc-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url(assets/fonts/noto-serif-sc-600.woff2) format("woff2");font-weight:500 700;font-display:swap}
 :root{color-scheme:light;--bg:#fbfaf7;--panel:#f2f0ea;--line:#dcd8ce;--ink:#1c1b19;--soft:#625e56;--blue:#1a5fb4;--mute:#bdb8ac;
 --obs:#2a78d6;--crop:#c9971c;--geo:#1d8f6d;--act:#c4562f;--mono:"DM Mono",ui-monospace,Menlo,monospace}
 *{box-sizing:border-box;min-width:0}
@@ -38,9 +40,21 @@ button{font:inherit;color:inherit;cursor:pointer}
 code{font:.82em/1.5 var(--mono)}
 @media(max-width:600px){body{font-size:17px}h2{font-size:29px;margin-top:76px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Chinese version: the Chinese font holds only Chinese characters and punctuation, so letters and digits stay in Newsreader */
+#lang{position:fixed;z-index:9;top:14px;right:max(14px,env(safe-area-inset-right));min-width:78px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fbfaf7f2;color:var(--ink);font:16px/1 Newsreader,"Noto Serif SC","Songti SC",serif}
+#lang:hover{border-color:var(--ink)}
+:lang(zh-CN){--zh:"Noto Serif SC",Newsreader,"Songti SC","Source Han Serif SC",Georgia,serif}
+html:lang(zh-CN) body{font-family:var(--zh);line-height:1.8}
+html:lang(zh-CN) h2{letter-spacing:0;line-height:1.3}
+html:lang(zh-CN) :is(h3,h4){line-height:1.35}
+html:lang(zh-CN) .duo text{font-family:var(--zh)}
+@media(max-width:960px){#lang{position:absolute}}
+.keep{display:inline-block}
+html:lang(zh-CN) :is(p,figcaption){text-wrap:wrap}
 </style>
 </head>
 <body>
+<button id="lang" lang="zh-CN" aria-label="切换到中文">中文</button>
 <style>
 .hero{position:relative;height:min(92svh,1000px);min-height:600px;background:#0c0c0d;color:#fff;overflow:hidden}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -182,10 +196,11 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .a2t .told{font-size:22px;line-height:1.35;margin:0 0 22px}
 .a2t ol,.a2t ul{list-style:none;margin:0;padding:0}
 .a2t>ol{counter-reset:n;border-bottom:1px solid var(--line)}
-.a2t>ol>li{counter-increment:n;border-top:1px solid var(--line);padding:18px 0 22px}
-.a2t h4{font-size:20px;font-weight:600;line-height:1.25;margin:0}
+.a2t>ol>li{counter-increment:n;border-top:1px solid var(--line);padding:14px 0 20px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
+.a2t>ol>li>:nth-child(n+3){grid-column:1/-1}
+.a2t h4{font-size:16px;font-weight:600;line-height:1.4;margin:0}
 .a2t h4::before{content:counter(n);display:inline-block;width:24px;color:var(--blue)}
-.a2t>ol>li>p{margin:2px 0 0 24px;font-size:17px;line-height:1.45;color:var(--soft)}
+.a2t>ol>li>p{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
 .a2t img{width:100%;height:auto;border-radius:5px}
 .strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px!important}
 .strip li:not(.pick) img{opacity:.55}
@@ -204,7 +219,7 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .poses li::before{content:"✓";margin-right:9px}
 .poses .ok{color:var(--blue);font-weight:600}
 .a2t blockquote{margin:14px 0 0;padding:16px 20px;background:#e4ecf6;border-radius:6px;font-size:19px;line-height:1.45}
-@media(max-width:600px){.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.chain{grid-template-columns:1fr 1fr}.poses{aspect-ratio:auto;font-size:16px;padding:7px 12px!important;gap:0}.pairs{gap:0 12px}.a2t .told{font-size:20px}}
+@media(max-width:600px){.a2t>ol>li{display:block}.a2t>ol>li>p{margin-left:24px}.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.chain{grid-template-columns:1fr 1fr}.poses{aspect-ratio:auto;font-size:16px;padding:7px 12px!important;gap:0}.pairs{gap:0 12px}.a2t .told{font-size:20px}}
 .mixrow{display:grid;grid-template-columns:260px 1fr;gap:28px 48px;align-items:center}
 .mix svg{display:block;width:100%;height:auto}
 .mix path{stroke:var(--bg);stroke-width:1;stroke-linejoin:round}
@@ -232,9 +247,9 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
         <div><img src="assets/img/a2t-step-place.jpg" width="640" height="400" alt="The right arm releases the blue T beside the red T."><p><code>act_batch × 2</code>Place and release</p></div>
         <div><img src="assets/img/a2t-step-check.jpg" width="640" height="400" alt="Right wrist view of the blue T lying on the table."><p><code>observation_batch</code>Check the result</p></div>
       </div></li>
-    <li><h4>Reasoning synthesis</h4><p>Write the thought before each call, from the task, the views and earlier results only.</p>
+    <li><h4>Reasoning synthesis</h4><p>Write the thought before each call, from the task, views and earlier results only.</p>
       <blockquote>The red T has moved. I’ll match its <strong>left tip</strong> in the head and wrist views. … I’ll <strong>turn and lower</strong> the blue T. I’ll <strong>open the jaws</strong> …</blockquote></li>
-    <li><h4>Data curation and mixing</h4><p>Verify the trajectories, mix the sources and balance their tokens. Then fine-tune Qwen4-35A3 into <strong>RoboRFM</strong>.</p></li>
+    <li><h4>Data curation and mixing</h4><p>Verify, mix and balance tokens, then fine-tune Qwen4-35A3 into <strong>RoboRFM</strong>.</p></li>
   </ol>
   <figcaption>RoboRFM-A2T on one simulated demonstration. The recording holds only images and motion. The pipeline rebuilds the question, the measurements and the reasoning behind placing the blue T.</figcaption>
 </figure>
@@ -493,7 +508,7 @@ lanes.onpointerdown=e=>{scrub(e);if(e.pointerType==='mouse')lanes.setPointerCapt
 lanes.onpointermove=e=>{if(lanes.hasPointerCapture(e.pointerId))scrub(e)};
 $('speed').innerHTML=[.5,1,2,4].map(r=>`<button data-r="${r}" aria-pressed="${r===1}">${r}×</button>`).join('');
 $('speed').onclick=e=>{const b=e.target.closest('button');if(!b)return;rate=+b.dataset.r;ep.playbackRate=rate;for(const x of $('speed').children)x.setAttribute('aria-pressed',x===b)};
-for(const b of document.querySelectorAll('.jump'))b.onclick=()=>{const[k,t]=b.dataset.j.split(',');load(k,+t);$('view').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})};
+document.addEventListener('click',e=>{const b=e.target.closest('.jump');if(!b)return;const[k,t]=b.dataset.j.split(',');load(k,+t);$('view').scrollIntoView({block:'start',behavior:still?'auto':'smooth'})});
 load('whiteboard',0,false);auto(ep,.5);
 
 // Charts
@@ -522,5 +537,7 @@ $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writ
   catch{getSelection().selectAllChildren($('bib'));b.textContent='Selected, press Ctrl or ⌘ + C'}setTimeout(()=>b.textContent='Copy BibTeX',2500)};
 }
 </script>
+<script src="assets/zh.js"></script>
+<script src="assets/lang.js"></script>
 </body>
 </html>

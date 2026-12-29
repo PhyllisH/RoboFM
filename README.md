@@ -15,6 +15,15 @@ Opening `index.html` directly also works for reading. Python's `http.server` can
 - Reported numbers sit in one block near the bottom of `index.html`, under "All reported numbers live here". Some are repeated in the text and in the film.
 - `assets/traces.js` holds the reasoning captions and tool timings.
 
+## Chinese and English
+
+The button at the top right switches the language. To share one version directly, add `#zh` or `#en` to the end of the link.
+
+- English lives in `index.html`. `assets/zh.js` maps each English text to its Chinese, and holds the Chinese reasoning captions.
+- If you change an English sentence, change its line in `assets/zh.js` too. Until you do, that sentence shows in English on the Chinese page.
+- The Chinese font files contain only the characters used today. A new character still shows, in the reader's own font.
+- The overview film and the captions inside the robot videos are in English.
+
 ## Still to confirm
 
 - RoboDojo 23.8%: 24 of 42 episodes evaluated, the other 18 counted as failures. The paper's abstract says 19.05%.
