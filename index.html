@@ -27,8 +27,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Geo
 #page>*,footer{width:min(720px,100% - 40px);margin-inline:auto}
 #page>.wide{width:min(1120px,100% - 40px)}
 h1,h2,h3{font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
-h2{font-size:34px;margin-top:104px;margin-bottom:20px;letter-spacing:-.01em}
-h3{font-size:23px;margin-top:48px;margin-bottom:10px}
+h2{font-size:42px;font-weight:500;margin-top:96px;margin-bottom:22px;padding-top:30px;border-top:1px solid var(--line);letter-spacing:-.015em}
+h3{font-size:25px;margin-top:52px;margin-bottom:12px}
+h2+h3{margin-top:0}
 p{margin:0 0 20px;text-wrap:pretty}
 a{color:var(--blue);text-underline-offset:3px}
 figure{margin:36px auto}
@@ -38,7 +39,7 @@ video,img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 code{font:.82em/1.5 var(--mono)}
-@media(max-width:600px){body{font-size:17px}h2{font-size:29px;margin-top:76px}}
+@media(max-width:600px){body{font-size:17px}h2{font-size:34px;margin-top:72px;padding-top:24px}h3{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Chinese version: the Chinese font holds only Chinese characters and punctuation, so letters and digits stay in Newsreader */
 #lang{position:fixed;z-index:9;top:14px;right:max(14px,env(safe-area-inset-right));min-width:78px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fbfaf7f2;color:var(--ink);font:16px/1 Newsreader,"Noto Serif SC","Songti SC",serif}
@@ -56,28 +57,6 @@ html:lang(zh-CN) :is(p,figcaption){text-wrap:wrap}
 <body>
 <button id="lang" lang="zh-CN" aria-label="切换到中文">中文</button>
 <style>
-.hero{position:relative;height:min(92svh,1000px);min-height:600px;background:#0c0c0d;color:#fff;overflow:hidden}
-.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#0c0c0de0,#0c0c0d00 52%),linear-gradient(#0c0c0dd0,#0c0c0d00 50%),linear-gradient(0deg,#0c0c0df0,#0c0c0d00 46%)}
-.hero>div{position:absolute;z-index:1;left:max(20px,calc(50vw - 560px));right:max(20px,calc(50vw - 560px))}
-.name{top:clamp(28px,6vh,64px)}
-.name h1{font-size:clamp(64px,11vw,148px)}
-.name p{font-size:clamp(22px,2.6vw,34px);line-height:1.2;margin:18px 0 0;max-width:19em;text-wrap:balance}
-.name p b{font-size:1.4em;line-height:1;font-weight:600;letter-spacing:-.02em;color:#7fb2f5;white-space:nowrap}
-.live{bottom:clamp(24px,5vh,48px);display:grid;grid-template-columns:1fr auto;gap:10px 32px;align-items:end}
-.live b{display:block;font-weight:400;font-size:18px;color:#d5d2ca;margin-bottom:6px}
-#say{font-size:clamp(25px,3.6vw,46px);line-height:1.15;margin:0;text-wrap:balance}
-.live span{font-size:16px;color:#d5d2ca;white-space:nowrap}
-#hold{min-height:44px;margin-left:12px;padding:0 16px;border:1px solid #ffffff80;border-radius:6px;background:#0c0c0d80;color:#fff;font-size:16px}
-.hero :focus-visible{outline-color:#fff}
-@media(max-width:700px){.live{grid-template-columns:1fr}.hero video{object-position:46% 50%}}
-</style>
-<header class="hero">
-  <video id="hero" src="assets/video/hero.mp4" poster="assets/img/hero.jpg" muted loop playsinline preload="auto" aria-label="A robot arm erases a letter from a whiteboard, weighs a lemon and wipes a plate"></video>
-  <div class="name"><h1>RoboRFM</h1><p>A <b>3B-active</b> robot model that reasons through unseen tasks, with closed-loop failure recovery.</p></div>
-  <div class="live"><div><b id="told"></b><p id="say"></p></div><span><i id="fast" style="font-style:normal"></i><button id="hold">Pause</button></span></div>
-</header>
-<style>
 .small{background:#e4ecf6;padding:16px clamp(16px,2.6vw,20px);margin-block:44px 20px;border-radius:10px}
 .small h3{display:flex;align-items:center;gap:clamp(12px,2vw,16px);margin:0 0 12px;font-size:clamp(19px,2.4vw,22px)}
 .small strong{flex:none;font-size:clamp(48px,7vw,56px);font-weight:500;line-height:.8;letter-spacing:-.045em;color:var(--blue)}
@@ -94,22 +73,34 @@ html:lang(zh-CN) :is(p,figcaption){text-wrap:wrap}
 <main id="page">
 
 <style>
-.top{padding-top:56px}
-h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-height:.95}
-.sub{font-size:clamp(24px,3.4vw,32px);line-height:1.22;margin:22px 0 26px;color:var(--soft);text-wrap:balance}
-.by{margin-bottom:26px}
-.links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 44px;padding:0;list-style:none}
+.top{padding-top:72px;text-align:center}
+#page>.top{width:min(940px,100% - 40px)}
+h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.sub{font-size:clamp(23px,2.9vw,32px);line-height:1.25;margin:20px auto 24px;max-width:26em;color:var(--soft);text-wrap:balance}
+.sub b{font-weight:600;color:var(--ink)}
+.by{margin-bottom:22px}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
 .links a,.links span{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--soft)}
 .links a{background:var(--ink);border-color:var(--ink);color:#fff}
 .links small{font:12.5px var(--mono)}
-.film video{width:100%;aspect-ratio:16/9;border-radius:8px;background:#0f1719}
+.film{margin:36px auto 34px}
+.film>div:first-child{position:relative}
+.film video{width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#0f1719}
+#watch{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:12px;min-height:50px;padding:0 18px;border:0;border-radius:6px;background:#fbfaf7;color:var(--ink);font-size:19px;font-weight:500}
+#watch::before{content:"";border:7px solid transparent;border-left:12px solid;border-right:0}
+#watch small{font:13.5px var(--mono);color:var(--soft)}
+#watch[hidden]{display:none}
+#watch:hover{background:#fff}
+.film:not(.on) .chap{display:none}
 .chap{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:10px}
 .chap button{background:none;border:0;border-bottom:2px solid transparent;padding:9px 0;min-height:44px;font-size:16px;color:var(--soft)}
 .chap button:hover{color:var(--ink)}
 .chap button[aria-current=true]{color:var(--ink);border-color:var(--ink)}
+@media(max-width:600px){.top{padding-top:76px}#watch{left:12px;bottom:12px;min-height:44px;font-size:17px}}
 </style>
 <header class="top">
-  <p class="sub">Post-training a robotic foundation model by turning action demonstrations into agentic trajectories with reasoning</p>
+  <h1>RoboRFM</h1>
+  <p class="sub">A <b>3B-active</b> robot model that reasons through unseen tasks, with closed-loop failure recovery.</p>
   <!-- AUTHORS: replace with names and affiliations when the paper is no longer anonymous -->
   <p class="by">Anonymous authors</p>
   <!-- LINKS: to switch one on, change <span>Paper <small>soon</small></span> to <a href="...">Paper</a> -->
@@ -122,10 +113,14 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
   </ul>
 </header>
 
-<p>A whiteboard reads “AGI”. Someone tells the robot, “I want ‘AI’ on the whiteboard.” Nobody mentions an eraser, or which letter has to go.</p>
-<p>RoboRFM works out that erasing the G is enough, finds the eraser, and wipes. The G is still there. It wipes again, and the G is still there. It then asks itself whether both passes were too high, lowers the eraser until it sits flush with the board, and sweeps once more. The board now reads “AI”.</p>
-<p>That loop of looking, reasoning and acting is what most robot datasets leave out. They record how the arm moved, and rarely why. We built <strong>RoboRFM-A2T</strong> (Action-to-Trajectory), a pipeline that reconstructs the missing decisions from existing demonstrations, and used it to train <strong>RoboRFM</strong>, an open-weight robot foundation model.</p>
-<p>The trajectories come from less than four hours of demonstrations, mixed with agent rollouts and auxiliary data. The resulting model clearly beats its base, Qwen4-35A3, on LIBERO, RoboTwin, RoboDojo and the RoboCasa kitchens. Neither those kitchens nor the physical robot below appear in its training trajectories.</p>
+<figure class="film">
+  <div><video id="film" src="assets/video/overview.mp4" poster="assets/img/hero.jpg" muted playsinline preload="metadata" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
+  <button id="watch"><span>Watch film</span><small>1:41</small></button></div>
+  <div class="chap" id="chap" role="group" aria-label="Film chapters"></div>
+</figure>
+<p>We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that looks, reasons, acts through tool calls, and checks its own work. It activates only 3B of its 35B parameters. Given a request it was never trained on, it works out what the request leaves unsaid, notices when a grasp or a wipe has failed, and tries again.</p>
+<p>RoboRFM learns from demonstrations that already exist. Most robot datasets record how the arm moved, and rarely why. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) reconstructs those missing decisions, turning recorded actions into agentic trajectories with reasoning. We applied it to 3.85 hours of demonstrations and mixed the result with agent rollouts and auxiliary data.</p>
+<p>RoboRFM beats its base model, Qwen4-35A3, on LIBERO, RoboTwin, RoboDojo and RoboCasa. In RoboCasa kitchens it never saw in training, success on non-mobile tasks rises from <strong>30.8%</strong> to <strong>44.2%</strong>. On RoboDojo it reaches <strong>23.8%</strong>, against GPT-6 Astra’s published 20.4%.</p>
 
 <style>
 .view{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:28px}
@@ -165,32 +160,12 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px}.tabs button{flex:0 0 132px;scroll-snap-align:start}}
 @media(max-width:600px){.view{padding:10px}.ask{font-size:19px}}
 </style>
-<figure class="wide film">
-  <video id="film" src="assets/video/overview.mp4" poster="assets/img/overview.jpg" muted playsinline controls preload="metadata" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
-  <div class="chap" id="chap" role="group" aria-label="Film chapters"></div>
-  <figcaption>RoboRFM in 100 seconds: the goal, the data problem, the method, the results and the potential. The film has no sound, and robot footage is sped up. Full recordings of all five tasks are in the next section.</figcaption>
-</figure>
+<h2 id="motivation">Motivation</h2>
+<h3>Plenty of demonstrations, very little reasoning</h3>
+<p>Ask a robot to turn “AGI” into “AI” on a whiteboard. It has to see that only the G must go, find something to erase it with, and notice when a wipe has left the letter intact. The task takes a loop of looking, reasoning, acting and checking.</p>
+<p>Training a model to work this way takes examples of the whole loop, and those are scarce. Demonstrations are not: we estimate that roughly 30,000 hours already exist. But they hold only images and motion, without the questions, measurements and decisions in between.</p>
+<p>So we asked: <strong>can we reconstruct the missing reasoning from demonstrations that already exist?</strong></p>
 
-<h2 id="robot">Five real-world tasks it was never trained on</h2>
-<p>We gave RoboRFM five requests on a robot setup that does not appear in its post-training data. There was no fine-tuning for the tasks or the arm. Pick a task, then click any thought to jump to that moment.</p>
-<div class="wide view" id="view">
-  <div class="tabs" id="tabs" role="tablist" aria-label="Real-robot tasks"></div>
-  <p class="ask" id="ask"></p>
-  <div class="stage" id="panel" role="tabpanel">
-    <video id="ep" muted playsinline preload="metadata"></video>
-    <div class="steps" id="steps" role="group" aria-label="Reasoning steps"></div>
-  </div>
-  <div class="lanes" id="lanes" aria-hidden="true"></div>
-  <div class="bar"><span class="ctl"><button id="play">Play</button><button id="full">Full screen</button><span id="count"></span></span><span class="speed" id="speed" role="group" aria-label="Playback speed"></span></div>
-</div>
-<p class="note">Steps are the reasoning captions shown in each video, with the first tool called at that step. Each video shows a single trial.</p>
-
-<h3>It fills in what the request leaves out</h3>
-<p>Asked for a book related to a film starring Anne Hathaway, the model <button class="jump" data-j="books,5.5">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class="jump" data-j="weigh,4">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class="jump" data-j="drawer,6.5">why it would be told to close the drawer</button> if the tool stayed on top.</p>
-<h3>It notices when something did not work</h3>
-<p>The first grasp on the book comes up empty. RoboRFM <button class="jump" data-j="books,51">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class="jump" data-j="books,55.5">goes in lower</button>. On the whiteboard, it <button class="jump" data-j="whiteboard,110">finds the G intact after two passes</button> and changes the height of the eraser.</p>
-<h3>It checks before calling a job finished</h3>
-<p>While drying the plate, the model lifts the tissue after each stroke and <button class="jump" data-j="plate,96.5">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class="jump" data-j="plate,169.5">water or the plate’s own texture</button>, and views it from another angle.</p>
 
 <style>
 .a2t .told{font-size:22px;line-height:1.35;margin:0 0 22px}
@@ -225,16 +200,9 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .casa .run b{display:block;font-weight:600}
 @media(max-width:480px){.casa .run{gap:12px}.casa .run p{font-size:16px}}
 @media(max-width:600px){.a2t>ol>li{display:block}.a2t>ol>li>p{margin-left:24px}.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.a2t .told{font-size:20px}}
-.mixrow{display:grid;grid-template-columns:260px 1fr;gap:28px 48px;align-items:center}
-.mix svg{display:block;width:100%;height:auto}
-.mix path{stroke:var(--bg);stroke-width:1;stroke-linejoin:round}
-.mixkey{display:grid;gap:14px;margin:0;padding:0;list-style:none;font-size:16px;line-height:1.4}
-.mixkey li{display:grid;grid-template-columns:12px 1fr;gap:10px}
-.mixkey i{width:12px;height:12px;border-radius:2px;background:var(--c);margin-top:5px}
-.mixkey span{color:var(--soft)}
-@media(max-width:700px){.mixrow{grid-template-columns:1fr}.mix{width:min(240px,100%);margin:auto}}
 </style>
-<h2 id="method">From actions to agentic trajectories with reasoning</h2>
+<h2 id="method">Method</h2>
+<h3>From actions to agentic trajectories with reasoning</h3>
 <p>A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.</p>
 <p>RoboRFM-A2T starts from where the arm ended up and works backwards. It finds the key decisions, reconstructs the tool calls an agent would have needed, and writes the reasoning that connects each observation to the next call.</p>
 <figure class="a2t">
@@ -259,13 +227,6 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
   <figcaption>RoboRFM-A2T on one simulated demonstration. The recording holds only images and motion. The pipeline rebuilds the question, the measurements and the reasoning behind placing the blue T.</figcaption>
 </figure>
 <p>Knowing how the recording ends makes it tempting to write reasoning that cheats. So for each step the pipeline only sees what was available at that moment: current views, up to four earlier turns, and a summary of progress. The result of the pending call and all later images are withheld. If the gripper closes out of sight, the grasp stays unconfirmed until a later observation settles it.</p>
-<h3>What went into the model</h3>
-<p>A2T turned 843 demonstration segments, about 3.85 hours in total, into 404 general trajectories and 439 recovery trajectories in which something goes wrong and gets corrected. We combined them with 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 for one epoch: 541 updates, roughly 310 GPU-hours on H100s.</p>
-<figure>
-  <div class="mixrow"><div class="mix" id="mix" aria-hidden="true"></div>
-  <ul class="mixkey" id="mixkey"></ul></div>
-  <figcaption>Share of weighted supervised tokens by source. No RoboCasa trajectory appears in any of them.</figcaption>
-</figure>
 
 <style>
 .pair{display:grid;grid-template-columns:190px 1fr;gap:6px 18px;align-items:center;padding:13px 0;border-top:1px solid var(--line)}
@@ -283,6 +244,16 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .key i{width:12px;height:12px}
 .vs .b{grid-template-columns:92px 1fr 46px}
 .vs .b span:first-child{white-space:nowrap}
+.astra{margin:24px -12px 16px;padding:26px 28px 24px;border-radius:6px;background:var(--blue);color:#fff}
+.astra h4{margin:0 0 20px;font-size:32px;font-weight:600;line-height:1.15;text-wrap:balance}
+.astra .r{display:grid;grid-template-columns:118px 1fr 112px;gap:14px;align-items:center;min-height:34px;font-size:17px;color:#e4ecf6}
+.astra .r u{display:block;height:12px;border-radius:0 4px 4px 0;background:#9dbce2}
+.astra .r span:last-child{text-align:right}
+.astra .us{min-height:54px;font-weight:600;color:#fff}
+.astra .us u{height:22px;background:#fff}
+.astra .us span:last-child{font-size:38px;line-height:1}
+.astra p{margin:14px 0 0;font-size:15px;line-height:1.45;color:#e4ecf6}
+@media(max-width:600px){.astra{padding:22px 18px 20px}.astra h4{font-size:26px}.astra .r{grid-template-columns:88px 1fr 92px;gap:10px;font-size:16px}.astra .us span:last-child{font-size:31px}}
 .ood small{color:var(--blue);font-weight:600}
 .ood{margin:14px -12px 0;padding:18px 12px 6px;background:#e4ecf6;border-radius:6px}
 .ood h4{margin:0 0 4px;font-size:23px;font-weight:400;line-height:1.2;text-wrap:balance}
@@ -293,12 +264,31 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .ood .pair:last-of-type{border-bottom:0}
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 </style>
-<h2 id="results">RoboRFM beats its base model on every benchmark, even in unseen kitchens</h2>
+<h2 id="results">Results</h2>
+<h3 id="robot">Five real-world tasks it was never trained on</h3>
+<p>We gave RoboRFM five requests on a robot setup that does not appear in its post-training data. There was no fine-tuning for the tasks or the arm. Pick a task, then click any thought to jump to that moment.</p>
+<div class="wide view" id="view">
+  <div class="tabs" id="tabs" role="tablist" aria-label="Real-robot tasks"></div>
+  <p class="ask" id="ask"></p>
+  <div class="stage" id="panel" role="tabpanel">
+    <video id="ep" muted playsinline preload="metadata"></video>
+    <div class="steps" id="steps" role="group" aria-label="Reasoning steps"></div>
+  </div>
+  <div class="lanes" id="lanes" aria-hidden="true"></div>
+  <div class="bar"><span class="ctl"><button id="play">Play</button><button id="full">Full screen</button><span id="count"></span></span><span class="speed" id="speed" role="group" aria-label="Playback speed"></span></div>
+</div>
+<p class="note">Steps are the reasoning captions shown in each video, with the first tool called at that step. Each video shows a single trial.</p>
+
+<p><strong>It fills in what the request leaves out.</strong> Asked for a book related to a film starring Anne Hathaway, the model <button class="jump" data-j="books,5.5">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class="jump" data-j="weigh,4">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class="jump" data-j="drawer,6.5">why it would be told to close the drawer</button> if the tool stayed on top.</p>
+<p><strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboRFM <button class="jump" data-j="books,51">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class="jump" data-j="books,55.5">goes in lower</button>. On the whiteboard, it <button class="jump" data-j="whiteboard,110">finds the G intact after two passes</button> and changes the height of the eraser.</p>
+<p><strong>It checks before calling a job finished.</strong> While drying the plate, the model lifts the tissue after each stroke and <button class="jump" data-j="plate,96.5">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class="jump" data-j="plate,169.5">water or the plate’s own texture</button>, and views it from another angle.</p>
+<h3>RoboRFM beats its base model on every benchmark, even in unseen kitchens</h3>
 <p><strong>On RoboDojo, its 23.8% also outperforms GPT-6 Astra’s published 20.4%.</strong> LIBERO, RoboTwin and RoboDojo contribute trajectories to training. RoboCasa contributes none, so it is the <strong>out-of-distribution (OOD)</strong> test. RoboRFM completes <strong>23 of 52</strong> non-mobile tasks there, up from 16. The mobile tasks also need the robot to drive its base, which our trajectories never show.</p>
 <figure>
-  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:var(--mute)"></i>Base model (Qwen4-35A3)</span><span><i style="--c:var(--ink)"></i>GPT-6 Astra <span style="color:var(--soft)">(RoboDojo only)</span></span></div>
+  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:var(--mute)"></i>Base model (Qwen4-35A3)</span></div>
   <div id="base"></div>
-  <figcaption>Task success rate (%), with RoboRFM’s gain over the base model in percentage points beside each benchmark. RoboRFM and its base use the same harness and the same number of episodes in each row. The GPT-6 Astra bar is its published 20.4% under the official RoboDojo protocol. The mobile gain is a single episode. On RoboDojo, 24 of RoboRFM’s 42 episodes have been evaluated; the other 18 count as failures.</figcaption>
+  <div class="astra" id="astra"></div>
+  <figcaption>Task success rate (%), with RoboRFM’s gain over the base model in percentage points beside each benchmark. RoboRFM and its base use the same harness and the same number of episodes in each row. The mobile gain is a single episode.</figcaption>
 </figure>
 <figure class="casa">
   <div class="run">
@@ -340,7 +330,7 @@ h1{font-size:clamp(60px,10vw,104px);font-weight:500;letter-spacing:-.035em;line-
 .duo .hi{fill:var(--ink);font-weight:600}
 @media(max-width:600px){.duo{grid-template-columns:1fr}}
 </style>
-<h2 id="findings">Two things we did not expect</h2>
+<h2 id="findings">Findings</h2>
 <h3>Closed-loop failure recovery adds 5.8 points in unseen kitchens</h3>
 <p>A demonstration with a missed grasp looks like one to delete. We kept the miss and the correction that followed, so the model sees the whole closed loop: act, notice the failure, try again. Adding those recovery trajectories to a rollout-only baseline solved three more of the 52 non-mobile RoboCasa tasks. Adding general trajectories instead solved seven more.</p>
 <figure><div id="recover"></div><figcaption>RoboCasa non-mobile success rate (%), 52 episodes per row. Each type of trajectory is added to the baseline separately.</figcaption></figure>
@@ -367,7 +357,8 @@ pre{position:relative;background:var(--panel);border:1px solid var(--line);borde
 #copy:hover{border-color:var(--ink)}
 footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 </style>
-<h2 id="next">From four hours to thirty thousand</h2>
+<h2 id="next">What comes next</h2>
+<h3>From four hours to thirty thousand</h3>
 <p>We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboRFM has learned from 3.85 of them.</p>
 <figure>
   <div role="img" aria-label="RoboCasa success rate against demonstration hours. Measured: 30.8% for the base model and 44.2% for RoboRFM at 3.85 hours. An illustrative dashed curve continues to the roughly 30,000 hours available">
@@ -387,7 +378,7 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 <p>Different people solve the same task differently. After a slip, one demonstrator moves the grasp point and another steadies the object with a second hand. Our next step is to scale A2T across many more demonstrators so the model can learn from that variety.</p>
 <p>Demonstrations also set a ceiling. We plan to use RoboRFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.</p>
 
-<h2 id="cite">Cite this work</h2>
+<h2 id="cite">Citation</h2>
 <!-- CITATION: update author, year and venue at release -->
 <pre id="bib">@misc{roborfm2026,
   title  = {RoboRFM: Post-Training a Robotic Foundation Model
@@ -423,11 +414,6 @@ const HARNESS=[ // harness, [agent, detail, LIBERO %], highest first
   ['RoboX',[['RoboRFM','',55.0],['Base model','',42.5]]],
   ];
 const RECOVER = [['Baseline','agent rollouts and QA, 14/52',26.9],['With recovery trajectories','17/52',32.7],['With general trajectories','21/52',40.4]];
-const MIX = [ // label, detail, share %, colour
-  ['Agent rollouts','RoboX and CaPtain, on RoboTwin and LIBERO',63.10,'#2a78d6'],
-  ['A2T trajectories','404 general, 439 recovery',19.51,'#c4562f'],
-  ['Tool use and localization','Tool center point, handles, grasps',10.18,'#1d8f6d'],
-  ['Question answering and video','Auxiliary examples',7.21,'#c9971c']];
 const STEPS=[0,100,200,350,541], COT=[1186,1318,3030,2481,2111], SUCC=[42.5,22.5,45,37.5,55];
 const CHAPTERS=[['Goal',0],['Question',5.5],['Data',20],['Method',34.5],['Results',62],['Potential',88]];
 const TASKS=[ // key, tab label, instruction
@@ -451,30 +437,16 @@ const auto=(v,part)=>{let mine=false,off=still;
     else if(!e.isIntersecting&&!v.paused){mine=true;v.pause()}
   },{threshold:part});io.observe(v)};
 
-// Opening: [start second, speed, instruction, thought from that episode]
-const OPEN=[[0,12,'I want ‘AI’ on the whiteboard.','Erase just the G between them. That leaves AI.'],
-  [5.5,12,'I want ‘AI’ on the whiteboard.','Were 47 mm and 45 mm both too high?'],
-  [10.8,12,'I want ‘AI’ on the whiteboard.','The G is gone.'],
-  [11.5,8,'Weigh the most sour fruit.','Of the four, the lemon is the most sour.'],
-  [16,8,'Weigh the most sour fruit.','Is the lemon resting on the scale yet?'],
-  [20,13,'Wipe the water in the plate.','A sheet sticks out of the box. I can pull it out.'],
-  [24,9,'Wipe the water in the plate.','One last low sweep for any residual water.']];
-const hero=$('hero');let shown=-1;
-const caption=()=>{let k=0;OPEN.forEach((o,i)=>{if(hero.currentTime>=o[0])k=i});if(k===shown)return;shown=k;
-  $('told').textContent='“'+OPEN[k][2]+'”';$('say').textContent=OPEN[k][3];$('fast').textContent=OPEN[k][1]+'× speed'};
-caption();hero.addEventListener('timeupdate',caption);hero.addEventListener('seeked',caption);
-for(const n of['play','pause'])hero.addEventListener(n,()=>{$('hold').textContent=hero.paused?'Play':'Pause'});
-$('hold').textContent=still?'Play':'Pause';
-$('hold').onclick=()=>{hero.paused?hero.play().catch(()=>{}):hero.pause()};
-auto(hero,.2);for(const v of document.querySelectorAll('.casa video'))auto(v,.4);
+for(const v of document.querySelectorAll('.casa video'))auto(v,.4);
 
 // Film
 const film=$('film');
+film.addEventListener('play',()=>{film.controls=true;$('watch').hidden=true;film.closest('.film').classList.add('on')});
+$('watch').onclick=()=>{film.play().catch(()=>{});film.focus()};
 $('chap').innerHTML=CHAPTERS.map(([n,t])=>`<button data-t="${t}">${n}</button>`).join('');
 $('chap').onclick=e=>{const b=e.target.closest('button');if(b){film.currentTime=+b.dataset.t+.05;film.play().catch(()=>{})}};
 film.addEventListener('timeupdate',()=>{let k=0;CHAPTERS.forEach((c,i)=>{if(film.currentTime>=c[1])k=i});
   [...$('chap').children].forEach((b,i)=>b.setAttribute('aria-current',i===k))});
-auto(film,.35);
 
 // Episode viewer
 const ep=$('ep'),steps=$('steps'),lanes=$('lanes'),tabs=$('tabs');
@@ -524,11 +496,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.jump');if(!b)re
 load('whiteboard',0,false);auto(ep,.5);
 
 // Charts
-const total=MIX.reduce((s,m)=>s+m[2],0),rim=p=>[50+49*Math.sin(p*2*Math.PI),50-49*Math.cos(p*2*Math.PI)].map(n=>n.toFixed(3)).join(' ');let from=0;
-$('mix').innerHTML='<svg viewBox="0 0 100 100">'+MIX.map(m=>{const a=from,b=from+=m[2]/total;return `<path d="M50 50L${rim(a)}A49 49 0 ${b-a>.5?1:0} 1 ${rim(b)}Z" fill="${m[3]}"/>`}).join('')+'</svg>';
-$('mixkey').innerHTML=MIX.map(m=>`<li><i style="--c:${m[3]}"></i><div><strong>${m[2].toFixed(1)}%</strong> ${m[0]}<br><span>${m[1]}</span></div></li>`).join('');
 const pair=(n,d,bars)=>`<div class="pair"><div>${n}<small>${d}</small></div><div>${bars}</div></div>`;
-$('base').innerHTML=PAIRS.map(([n,d,a,b])=>(n==='RoboCasa'?`<div class="ood"><h4>Out of distribution (OOD): <b>+${(b-a).toFixed(1)} points</b> over the base model</h4><p>On non-mobile tasks, in kitchens it never saw in training.</p>`:'')+pair(n,`${d}<small style="color:var(--ink);font-weight:600">+${(b-a).toFixed(1)} points</small>`+(n==='RoboDojo'?`<small style="color:var(--blue);font-weight:600">Outperforms GPT-6 Astra, ${f1(b)}% to ${f1(ASTRA)}%</small>`:''),bar(b,1,70)+bar(a,0,70)+(n==='RoboDojo'?`<div class="b"><u style="width:${ASTRA/70*100}%;background:var(--ink)"></u><span>${f1(ASTRA)}</span></div>`:''))).join('')+'</div>';
+const dojo=PAIRS.find(p=>p[0]==='RoboDojo');
+$('astra').innerHTML='<h4>RoboRFM outperforms GPT-6 Astra on RoboDojo</h4>'+[['RoboRFM',dojo[3]],['GPT-6 Astra',ASTRA],['Base model',dojo[2]]].map(([n,v],i)=>`<div class="r${i?'':' us'}"><span>${n}</span><u style="width:${v/dojo[3]*100}%"></u><span>${f1(v)}%</span></div>`).join('')+'<p>RoboRFM and its base model use 42 episodes; 18 of RoboRFM’s are not yet evaluated and count as failures. GPT-6 Astra’s 20.4% is its published score under the official protocol.</p>';
+$('base').innerHTML=PAIRS.filter(p=>p!==dojo).map(([n,d,a,b])=>(n==='RoboCasa'?`<div class="ood"><h4>Out of distribution (OOD): <b>+${(b-a).toFixed(1)} points</b> over the base model</h4><p>On non-mobile tasks, in kitchens it never saw in training.</p>`:'')+pair(n,`${d}<small style="color:var(--ink);font-weight:600">+${(b-a).toFixed(1)} points</small>`,bar(b,1,70)+bar(a,0,70))).join('')+'</div>';
 $('harnesses').innerHTML=HARNESS.map(([h,rows])=>`<div class="rig"><h4>${h}</h4>${rows.map(([n,d,v])=>pair(n,d,bar(v,n==='RoboRFM'))).join('')}</div>`).join('');
 $('recover').innerHTML=RECOVER.map(([n,d,v],i)=>pair(n,d,bar(v,i,70))).join('');
 const dots=(n,on,c)=>Array.from({length:n},(_,k)=>`<i class="${k<on?'on':''}" style="--on:${c}"></i>`).join('');
