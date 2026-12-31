@@ -21,8 +21,8 @@ window.ZH = {
     "引用",
   "Contents":
     "目录",
-  "An open-weight robot foundation model that learns <span class=\"keep\">robot-use</span> capabilities from action demonstrations":
-    "开放权重的机器人基础模型，从动作演示中学会操作机器人",
+  "An open-weight agentic model that learns <span class=\"keep\">robot-use</span> capabilities from action demonstrations":
+    "开放权重的 Agent 模型，从动作演示中学会操作机器人",
   "of demonstrations used, from about 30,000 hours available":
     "用到的演示时长，现有演示约 3 万小时",
   "active parameters per token, on the Pareto frontier of open-weight robot-use agents (RUAs)":
