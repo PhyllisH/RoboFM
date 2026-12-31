@@ -51,7 +51,7 @@ const set = to => {
     const seen = scrollY > 200 && [...document.querySelectorAll('#page>*')].find(e => e.getBoundingClientRect().bottom > 80);
     const top = seen && seen.getBoundingClientRect().top;
     watch.disconnect(); lang = to;
-    document.title = to === 'zh' ? 'RoboRFM 项目主页' : title;
+    document.title = to === 'zh' ? 'RoboFM 项目主页' : title;
     root.lang = to === 'zh' ? 'zh-CN' : 'en';
     if (to === 'zh') {
       walk(document.body);

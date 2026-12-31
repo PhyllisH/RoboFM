@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>RoboRFM project page</title>
-<meta name="claude:search" content="Project page for RoboRFM, an open-weight robot foundation model. Watch five real-robot videos step by step with the model's reasoning, read how action demonstrations become reasoning trajectories, and compare benchmark results in charts. Warm white research-blog layout with serif type. Reads in English or Chinese, with a switch at the top right.">
-<meta name="description" content="RoboRFM is an open-weight model that learns robot-use capabilities from action demonstrations.">
+<title>RoboFM project page</title>
+<meta name="claude:search" content="Project page for RoboFM, an open-weight robot foundation model. Watch five real-robot videos step by step with the model's reasoning, read how action demonstrations become reasoning trajectories, and compare benchmark results in charts. Warm white research-blog layout with serif type. Reads in English or Chinese, with a switch at the top right.">
+<meta name="description" content="RoboFM is an open-weight model that learns robot-use capabilities from action demonstrations.">
 <!-- Draft: remove this line when the page is ready for search engines -->
 <meta name="robots" content="noindex">
-<meta property="og:title" content="RoboRFM: learning to use robots from action demonstrations">
+<meta property="og:title" content="RoboFM: learning to use robots from action demonstrations">
 <meta property="og:description" content="An open-weight robot foundation model that observes, reasons and acts.">
 <!-- Use the full https:// address here once the site has one -->
 <meta property="og:image" content="assets/img/social.jpg">
@@ -121,8 +121,8 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 @media(max-width:600px){.top{padding-top:76px}#watch{left:12px;bottom:12px;min-height:44px;font-size:17px}}
 </style>
 <header class="top">
-  <h1>RoboRFM</h1>
-  <p class="sub">An open-weight model that learns <span class="keep">robot-use</span> capabilities from action demonstrations</p>
+  <h1>RoboFM</h1>
+  <p class="sub">An open-weight robot foundation model that learns <span class="keep">robot-use</span> capabilities from action demonstrations</p>
   <!-- AUTHORS: replace with names and affiliations when the paper is no longer anonymous -->
   <p class="by">Anonymous authors</p>
   <!-- LINKS: to switch one on, change <span>Paper <small>soon</small></span> to <a href="...">Paper</a> -->
@@ -136,7 +136,7 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 </header>
 
 <figure class="film">
-  <div><video id="film" src="assets/video/overview.mp4?v=1231" poster="assets/img/hero.jpg" muted playsinline preload="none" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
+  <div><video id="film" src="assets/video/overview.mp4?v=1231d" poster="assets/img/hero.jpg" muted playsinline preload="none" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
   <button id="watch"><span>Watch film</span><small>1:41</small></button></div>
   <div class="chap" id="chap" role="group" aria-label="Film chapters"></div>
 </figure>
@@ -146,9 +146,9 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
   <div><dt>#1 <small>Open-weight RUA in OOD</small></dt><dd>outperforming PEAR and OpenETA</dd></div>
   <div><dt>23.8%</dt><dd>on RoboDojo, outperforming GPT-6 Astra (22.5%)</dd></div>
 </dl>
-<p>We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.</p>
-<p>With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboRFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.</p>
-<p>It also reasons through unseen tasks. RoboRFM transfers zero-shot to RoboCasa kitchens it never saw. On a real robot, the same checkpoint completes five tasks, noticing its own failures and trying again.</p>
+<p>We introduce <strong>RoboFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.</p>
+<p>With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.</p>
+<p>It also reasons through unseen tasks. RoboFM transfers zero-shot to RoboCasa kitchens it never saw. On a real robot, the same checkpoint completes five tasks, noticing its own failures and trying again.</p>
 
 <style>
 .view{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:28px}
@@ -288,19 +288,19 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 <h2 id="method"><i>01</i><span>Bringing 30,000 hours of demonstrations back to life</span></h2>
 <h3>From actions to agentic trajectories with reasoning</h3>
 <p><strong>Why can’t demonstrations be used as they are?</strong> A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.</p>
-<p><strong>How do we do it?</strong> RoboRFM-A2T turns robot action demonstrations into multi-turn agentic trajectories through a five-stage pipeline.</p>
+<p><strong>How do we do it?</strong> RoboFM-A2T turns robot action demonstrations into multi-turn agentic trajectories through a five-stage pipeline.</p>
 <figure class="a2s">
   <div class="pn"><h4><span>Action demonstration</span></h4>
     <div class="fr" role="img" aria-label="Four frames of a simulated arm swapping two T-shaped blocks"><img src="assets/img/a2t-frame-1.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-3.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-5.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-7.jpg" width="260" height="245" alt=""></div>
     <div class="tr"><p>Motion</p><div class="cv"><svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path stroke="#8fb0e3" d="M0 50C110 50 150 12 250 12S340 50 430 50S560 16 640 16S740 40 800 40"/><path stroke="#7c7a74" d="M0 12C110 12 150 46 250 46S360 20 440 20S560 38 650 38S750 18 800 18"/></svg></div></div>
     <div class="tr"><p>Gripper</p><div class="cv"><svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path stroke="#1c1b19" d="M0 10H236C254 10 250 50 270 50H632C652 50 648 10 668 10H800"/></svg><em style="left:2%;top:36%">open</em><em style="left:40%;top:22%">closed</em></div></div></div>
   <svg class="ar" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19 1l5 5-5 5"/></svg>
-  <div class="pn mid"><h4><span>RoboRFM-A2T</span></h4>
+  <div class="pn mid"><h4><span>RoboFM-A2T</span></h4>
     <ol><li><i>1</i><span>Key frame extraction</span></li><li><i>2</i><span>Semantic grounding</span></li><li><i>3</i><span>Tool chain reconstruction</span></li><li><i>4</i><span>Reasoning synthesis</span></li><li><i>5</i><span>Data curation and mixing</span></li></ol></div>
   <svg class="ar" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19 1l5 5-5 5"/></svg>
   <div class="pn"><h4><span>Agentic trajectory</span></h4>
     <ul><li><span>Where is the blue T? Zoom in.</span><b style="--c:var(--crop)">Crop</b></li><li><span>Match it in both views to get its position.</span><b style="--c:var(--geo)">Geometry</b></li><li><span>It is within reach. Grasp it and lift.</span><b style="--c:var(--act)">Act</b></li><li><span>Did the block rise with the gripper?</span><b style="--c:var(--obs)">Observe</b></li></ul></div>
-  <figcaption>RoboRFM-A2T takes a recorded demonstration, here swapping two T-shaped blocks, and returns a multi-turn trajectory in which each tool call comes with its reasoning. Signal curves and example turns are illustrative.</figcaption>
+  <figcaption>RoboFM-A2T takes a recorded demonstration, here swapping two T-shaped blocks, and returns a multi-turn trajectory in which each tool call comes with its reasoning. Signal curves and example turns are illustrative.</figcaption>
 </figure>
 <p>Knowing how the recording ends makes it tempting to write reasoning that cheats. So for each step the pipeline only sees what was available at that moment: current views, up to four earlier turns, and a summary of progress. The result of the pending call and all later images are withheld. If the gripper closes out of sight, the grasp stays unconfirmed until a later observation settles it.</p>
 
@@ -373,50 +373,50 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 @media(max-width:700px){.win{padding:20px 16px 18px}.trio{grid-template-columns:1fr;gap:18px}.trio .one .b{grid-template-columns:104px 1fr 40px;font-size:16px}.gain{grid-template-columns:1fr auto;gap:6px 14px}.gain>b{grid-column:1/-1}}
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 </style>
-<h2 id="results"><i>02</i><span>With 3B active parameters, RoboRFM is on the <mark>Pareto frontier of open-weight RUAs</mark></span></h2>
-<p>RoboRFM-A2T turned 3.84 hours of demonstrations into 843 trajectories. We mixed in 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 on the mix to get RoboRFM.</p>
+<h2 id="results"><i>02</i><span>With 3B active parameters, RoboFM is on the <mark>Pareto frontier of open-weight RUAs</mark></span></h2>
+<p>RoboFM-A2T turned 3.84 hours of demonstrations into 843 trajectories. We mixed in 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 on the mix to get RoboFM.</p>
 
-<p>Averaged over all five settings, RoboRFM reaches 39.2%. Fast-RUA, the strongest 27B robot-use agent (RUA), reaches 36.2% with nine times as many active parameters.</p>
+<p>Averaged over all five settings, RoboFM reaches 39.2%. Fast-RUA, the strongest 27B robot-use agent (RUA), reaches 36.2% with nine times as many active parameters.</p>
 <figure class="win" id="agents">
   <p class="ax">Mean success (%)</p>
-  <div class="front" role="img" aria-label="Mean success against active parameters. RoboRFM reaches 39.2% with 3B active parameters, up from 25.5% for its base model. Fast-RUA reaches 36.2%, PEAR 18.3% and OpenETA 17.8% with 27B."><hr style="top:83.02%"><small style="top:83.02%">20</small><hr style="top:45.28%"><small style="top:45.28%">40</small><hr style="top:7.55%"><small style="top:7.55%">60</small><em style="left:8%">3B</em><em style="left:23.7%">6B</em><em style="left:46%">16B</em><em style="left:58%">27B</em><em style="left:91%">Proprietary</em><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 46.79L23.7 38.11L46 20.57L76 11.89"/><path stroke-dasharray="7 6" d="M76 11.89L91 7.55"/><path class="us" stroke-dasharray="6 5" d="M8 70.57L8 52.83"/></svg><span class="pf" style="left:69%;top:8.87%">Pareto frontier</span><i style="left:91%;top:7.55%"></i><i style="left:46%;top:20.57%"></i><i style="left:23.7%;top:38.11%"></i><i class="lo" style="left:8%;top:72.64%"></i><i class="lo" style="left:58%;top:52.45%"></i><i class="lo" style="left:58%;top:80.94%"></i><i class="lo" style="left:58%;top:86.23%"></i><i class="lo" style="left:58%;top:87.17%"></i><i class="us" style="left:8%;top:46.79%"></i><span style="right:0;top:21.51%">GPT-6 Astra <b>60.0</b></span><span style="right:0;top:32.08%">DeepSeek-V4.1-Flash<s>-1214 (A16B)</s> <b>53.1</b></span><span style="left:27%;top:41.32%">Qwen3.8-125B<s> (A6B)</s> <b>43.8</b></span><span style="left:calc(58% + 14px);top:52.45%">Fast-RUA <b>36.2</b></span><span style="left:calc(58% + 14px);top:77.92%">Qwen3.8-27B <b>21.1</b></span><span style="left:calc(58% + 14px);top:85.09%">PEAR <b>18.3</b></span><span style="left:calc(58% + 14px);top:92.26%">OpenETA <b>17.8</b></span><span style="left:calc(8% + 14px);top:72.64%">Qwen4-35A3 <b>25.5</b></span><span class="us" style="left:3%;top:30.57%">RoboRFM<br>39.2</span><span class="up" style="left:calc(8% + 12px);top:60.75%">+13.8 points</span></div>
+  <div class="front" role="img" aria-label="Mean success against active parameters. RoboFM reaches 39.2% with 3B active parameters, up from 25.5% for its base model. Fast-RUA reaches 36.2%, PEAR 18.3% and OpenETA 17.8% with 27B."><hr style="top:83.02%"><small style="top:83.02%">20</small><hr style="top:45.28%"><small style="top:45.28%">40</small><hr style="top:7.55%"><small style="top:7.55%">60</small><em style="left:8%">3B</em><em style="left:23.7%">6B</em><em style="left:46%">16B</em><em style="left:58%">27B</em><em style="left:91%">Proprietary</em><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 46.79L23.7 38.11L46 20.57L76 11.89"/><path stroke-dasharray="7 6" d="M76 11.89L91 7.55"/><path class="us" stroke-dasharray="6 5" d="M8 70.57L8 52.83"/></svg><span class="pf" style="left:69%;top:8.87%">Pareto frontier</span><i style="left:91%;top:7.55%"></i><i style="left:46%;top:20.57%"></i><i style="left:23.7%;top:38.11%"></i><i class="lo" style="left:8%;top:72.64%"></i><i class="lo" style="left:58%;top:52.45%"></i><i class="lo" style="left:58%;top:80.94%"></i><i class="lo" style="left:58%;top:86.23%"></i><i class="lo" style="left:58%;top:87.17%"></i><i class="us" style="left:8%;top:46.79%"></i><span style="right:0;top:21.51%">GPT-6 Astra <b>60.0</b></span><span style="right:0;top:32.08%">DeepSeek-V4.1-Flash<s>-1214 (A16B)</s> <b>53.1</b></span><span style="left:27%;top:41.32%">Qwen3.8-125B<s> (A6B)</s> <b>43.8</b></span><span style="left:calc(58% + 14px);top:52.45%">Fast-RUA <b>36.2</b></span><span style="left:calc(58% + 14px);top:77.92%">Qwen3.8-27B <b>21.1</b></span><span style="left:calc(58% + 14px);top:85.09%">PEAR <b>18.3</b></span><span style="left:calc(58% + 14px);top:92.26%">OpenETA <b>17.8</b></span><span style="left:calc(8% + 14px);top:72.64%">Qwen4-35A3 <b>25.5</b></span><span class="us" style="left:3%;top:30.57%">RoboFM<br>39.2</span><span class="up" style="left:calc(8% + 12px);top:60.75%">+13.8 points</span></div>
   <figcaption>Mean task success (%) over RoboDojo, LIBERO, RoboTwin and the two RoboCasa settings, by active parameters per token (log scale). LLM-based agents only.</figcaption>
 </figure>
 <h3>Outperforms 27B agents with a ninth of the active parameters</h3>
 <p>On RoboDojo, RoboTwin and both RoboCasa settings, it leads all three 27B robot-use agents.</p>
 <figure class="win"><div class="trio" id="trio"></div>
-<figcaption>Task success rate (%), each chart on its own scale. RoboRFM activates 3B parameters per token; the other agents activate 27B.</figcaption></figure>
+<figcaption>Task success rate (%), each chart on its own scale. RoboFM activates 3B parameters per token; the other agents activate 27B.</figcaption></figure>
 
 <h3>Outperforms GPT-6 Astra on RoboDojo, and its base model in every environment</h3>
-<p>RoboRFM improves on its base model, Qwen4-35A3, in every environment. On RoboDojo it nearly triples the base model’s success, from 8.3% to 23.8%, and passes the 22.5% published for GPT-6 Astra.</p>
+<p>RoboFM improves on its base model, Qwen4-35A3, in every environment. On RoboDojo it nearly triples the base model’s success, from 8.3% to 23.8%, and passes the 22.5% published for GPT-6 Astra.</p>
 <figure class="win" id="robodojo">
-  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:#a9b4c4"></i>Base model (Qwen4-35A3)</span><span><i style="--c:var(--ink)"></i>GPT-6 Astra</span></div>
+  <div class="key"><span><i style="--c:var(--blue)"></i>RoboFM</span><span><i style="--c:#a9b4c4"></i>Base model (Qwen4-35A3)</span><span><i style="--c:var(--ink)"></i>GPT-6 Astra</span></div>
   <div id="gain"></div>
-  <figcaption>Task success rate (%), all bars on the same scale; increases are in percentage points. RoboRFM and its base model use the same number of episodes on each benchmark: 84, 200, 250, 208 and 52. GPT-6 Astra’s score is its published one.</figcaption>
+  <figcaption>Task success rate (%), all bars on the same scale; increases are in percentage points. RoboFM and its base model use the same number of episodes on each benchmark: 84, 200, 250, 208 and 52. GPT-6 Astra’s score is its published one.</figcaption>
 </figure>
 
-<h2 id="generalization"><i>03</i><span>RoboRFM generalizes across environments and tasks, and is compatible with both harnesses</span></h2>
+<h2 id="generalization"><i>03</i><span>RoboFM generalizes across environments and tasks, and is compatible with both harnesses</span></h2>
 <h3 id="ood">Generalizes to OOD scenarios, while PEAR and OpenETA do not</h3>
-<p>To compare agents fairly, we divide each score by GPT-6 Astra’s on the same benchmark. On out-of-distribution (OOD) benchmarks, which it never trained on, RoboRFM keeps <strong>78%</strong> of its LIBERO level. PEAR keeps 5% and OpenETA 6%.</p>
+<p>To compare agents fairly, we divide each score by GPT-6 Astra’s on the same benchmark. On out-of-distribution (OOD) benchmarks, which it never trained on, RoboFM keeps <strong>78%</strong> of its LIBERO level. PEAR keeps 5% and OpenETA 6%.</p>
 <figure class="win rel"><div class="key"><span><i></i>Benchmarks in training</span><span><i class="ood"></i>Out of distribution (OOD)</span></div>
-<div class="grp" role="img" aria-label="Success relative to GPT-6 Astra. RoboRFM scores 65 on LIBERO, 106 on RoboDojo and 85 on RoboTwin, then 60 and 40 on the RoboCasa settings outside its training. PEAR falls from 97 on LIBERO to 9, 2 and 3 outside its training. OpenETA falls from 92 to 0, 3, 8 and 11."><em>GPT-6 Astra = 100</em><div class="g me"><ul><li style="--h:56.52%"><u></u><b>65</b></li><li style="--h:92.17%"><u></u><b>106</b></li><li style="--h:73.91%"><u></u><b>85</b></li><li class=ood style="--h:52.17%"><u></u><b>60</b></li><li class=ood style="--h:34.78%"><u></u><b>40</b></li></ul><p class="dp"><b>−22%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:60%">OOD <b>50%</b></p><h5>RoboRFM <small>3B</small></h5></div><div class="g"><ul><li style="--h:84.35%"><u></u><b>97</b></li><li style="--h:18.26%"><u></u><b>21</b></li><li class=ood style="--h:7.83%"><u></u><b>9</b></li><li class=ood style="--h:1.74%"><u></u><b>2</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 18.3C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−95%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:40%">OOD <b>5%</b></p><h5>PEAR <small>27B</small></h5></div><div class="g"><ul><li style="--h:80.00%"><u></u><b>92</b></li><li class=ood style="--h:0.00%"><u></u><b>0</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li><li class=ood style="--h:6.96%"><u></u><b>8</b></li><li class=ood style="--h:9.57%"><u></u><b>11</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 22.6C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−94%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:20%">OOD <b>6%</b></p><h5>OpenETA <small>27B</small></h5></div></div>
+<div class="grp" role="img" aria-label="Success relative to GPT-6 Astra. RoboFM scores 65 on LIBERO, 106 on RoboDojo and 85 on RoboTwin, then 60 and 40 on the RoboCasa settings outside its training. PEAR falls from 97 on LIBERO to 9, 2 and 3 outside its training. OpenETA falls from 92 to 0, 3, 8 and 11."><em>GPT-6 Astra = 100</em><div class="g me"><ul><li style="--h:56.52%"><u></u><b>65</b></li><li style="--h:92.17%"><u></u><b>106</b></li><li style="--h:73.91%"><u></u><b>85</b></li><li class=ood style="--h:52.17%"><u></u><b>60</b></li><li class=ood style="--h:34.78%"><u></u><b>40</b></li></ul><p class="dp"><b>−22%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:60%">OOD <b>50%</b></p><h5>RoboFM <small>3B</small></h5></div><div class="g"><ul><li style="--h:84.35%"><u></u><b>97</b></li><li style="--h:18.26%"><u></u><b>21</b></li><li class=ood style="--h:7.83%"><u></u><b>9</b></li><li class=ood style="--h:1.74%"><u></u><b>2</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 18.3C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−95%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:40%">OOD <b>5%</b></p><h5>PEAR <small>27B</small></h5></div><div class="g"><ul><li style="--h:80.00%"><u></u><b>92</b></li><li class=ood style="--h:0.00%"><u></u><b>0</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li><li class=ood style="--h:6.96%"><u></u><b>8</b></li><li class=ood style="--h:9.57%"><u></u><b>11</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 22.6C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−94%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:20%">OOD <b>6%</b></p><h5>OpenETA <small>27B</small></h5></div></div>
 <figcaption>Success relative to GPT-6 Astra (%). OOD shows the average over the benchmarks each agent never trained on, and the callout is the drop from its LIBERO level. Fast-RUA is left out because none of these benchmarks is outside its training.</figcaption></figure>
 
 <h3 id="robocasa">New environments: RoboCasa kitchens it has never seen</h3>
 <p>RoboCasa contributes no trajectories to training, so it is the <strong>out-of-distribution (OOD)</strong> test.</p>
-<p>In the non-mobile tasks, the arm works from a fixed position. RoboRFM completes <strong>87 of 208</strong> episodes (41.8%), up from 68 (32.7%) for its base model, a gain of <strong>9.1 points</strong>.</p>
+<p>In the non-mobile tasks, the arm works from a fixed position. RoboFM completes <strong>87 of 208</strong> episodes (41.8%), up from 68 (32.7%) for its base model, a gain of <strong>9.1 points</strong>.</p>
 <figure class="casa"><div class="run"><div id="casa1"></div><video src="assets/video/casa-blender.mp4" poster="assets/img/casa-blender.jpg" width="512" height="512" muted loop playsinline controls preload="none" aria-label="Simulated kitchen: the arm picks food up from the counter and drops it into a blender"></video></div>
-<figcaption>Task success rate (%) on non-mobile tasks, 208 episodes per model. In the video, RoboRFM moves food from the counter to the blender.</figcaption></figure>
+<figcaption>Task success rate (%) on non-mobile tasks, 208 episodes per model. In the video, RoboFM moves food from the counter to the blender.</figcaption></figure>
 
 <h3 id="mobile">New tasks: mobile manipulation, which training never showed</h3>
-<p>When a target is out of reach, the robot has to drive its base before it reaches out. Our training trajectories never show base control, yet RoboRFM completes <strong>14 of 52</strong> episodes (26.9%), up from 9 (17.3%), a gain of <strong>9.6 points</strong>.</p>
+<p>When a target is out of reach, the robot has to drive its base before it reaches out. Our training trajectories never show base control, yet RoboFM completes <strong>14 of 52</strong> episodes (26.9%), up from 9 (17.3%), a gain of <strong>9.6 points</strong>.</p>
 <figure class="casa"><div class="run"><div id="casa2"></div><video src="assets/video/casa-fridge.mp4" poster="assets/img/casa-fridge.jpg" width="512" height="512" muted loop playsinline controls preload="none" aria-label="Simulated kitchen: the robot drives its base to an open fridge and pushes the door shut"></video></div>
-<figcaption>Task success rate (%) on mobile tasks, 52 episodes per model. In the video, RoboRFM drives to the fridge and pushes the door shut.</figcaption></figure>
+<figcaption>Task success rate (%) on mobile tasks, 52 episodes per model. In the video, RoboFM drives to the fridge and pushes the door shut.</figcaption></figure>
 
 <h3 id="harness">Harnesses: one checkpoint works through two interfaces</h3>
-<p>An agent reaches the robot through an interface, called a harness. RoboX takes structured tool calls, and CaPtain runs Python code. PEAR and OpenETA do well on one and almost fail on the other. RoboRFM, trained on both, comes second on each.</p>
+<p>An agent reaches the robot through an interface, called a harness. RoboX takes structured tool calls, and CaPtain runs Python code. PEAR and OpenETA do well on one and almost fail on the other. RoboFM, trained on both, comes second on each.</p>
 <figure class="both"><table><thead><tr><th></th><th>CaPtain</th><th>RoboX</th><th>Works with</th></tr></thead><tbody>
-<tr class="hit"><th>RoboRFM</th><td class="ok">62.5</td><td class="ok">55.0</td><td>Both</td></tr><tr><th>OpenETA</th><td class="ok">64.5</td><td class="bad">2.0</td><td>CaPtain only</td></tr><tr><th>PEAR</th><td class="bad">2.5</td><td class="ok">68.0</td><td>RoboX only</td></tr><tr><th>Fast-RUA</th><td class="bad">18.5</td><td class="bad">17.0</td><td>Neither</td></tr></tbody></table>
+<tr class="hit"><th>RoboFM</th><td class="ok">62.5</td><td class="ok">55.0</td><td>Both</td></tr><tr><th>OpenETA</th><td class="ok">64.5</td><td class="bad">2.0</td><td>CaPtain only</td></tr><tr><th>PEAR</th><td class="bad">2.5</td><td class="ok">68.0</td><td>RoboX only</td></tr><tr><th>Fast-RUA</th><td class="bad">18.5</td><td class="bad">17.0</td><td>Neither</td></tr></tbody></table>
 <figcaption>LIBERO success rate (%), 40 tasks per harness. Blue: above 50%. Orange: below 20%. PEAR’s RoboX score is provisional and counts pending trials as failures.</figcaption></figure>
 
 <h2 id="robot"><i>04</i><span>Real world: five tasks it never practiced, on a real robot</span></h2>
@@ -434,7 +434,7 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 <p class="note">Steps are the reasoning captions shown in each video, with the first tool called at that step. Each video shows a single trial.</p>
 
 <p><strong>It fills in what the request leaves out.</strong> Asked for a book related to a film starring Anne Hathaway, the model <button class="jump" data-j="books,5.5">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class="jump" data-j="weigh,4">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class="jump" data-j="drawer,6.5">why it would be told to close the drawer</button> if the tool stayed on top.</p>
-<p><strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboRFM <button class="jump" data-j="books,51">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class="jump" data-j="books,55.5">goes in lower</button>. On the whiteboard, it <button class="jump" data-j="whiteboard,110">finds the G intact after two passes</button> and changes the height of the eraser.</p>
+<p><strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboFM <button class="jump" data-j="books,51">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class="jump" data-j="books,55.5">goes in lower</button>. On the whiteboard, it <button class="jump" data-j="whiteboard,110">finds the G intact after two passes</button> and changes the height of the eraser.</p>
 <p><strong>It checks before calling a job finished.</strong> While drying the plate, the model lifts the tissue after each stroke and <button class="jump" data-j="plate,96.5">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class="jump" data-j="plate,169.5">water or the plate’s own texture</button>, and views it from another angle.</p>
 
 
@@ -464,7 +464,7 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 <tr><th>RoboCasa mobile</th><td>17.3</td><td class="ok">26.9<sub>+9.6</sub></td><td class="ok">25.0<sub>+7.7</sub></td><td class="ok">26.9<sub>+9.6</sub></td></tr></tbody></table>
 <figcaption>Success rate (%). Blue: above the base model. Small figures: change from the base model, in percentage points. Each mix is fine-tuned separately from the base model. These comparisons use fewer episodes than the main results, so the numbers differ slightly.</figcaption></figure>
 <h3>It learns to check its own work</h3>
-<p>As training goes on, RoboRFM looks more and moves less. After an action, it is far more likely to look at the result before doing anything else.</p>
+<p>As training goes on, RoboFM looks more and moves less. After an action, it is far more likely to look at the result before doing anything else.</p>
 <figure><div class="key"><span><i style="--c:var(--mute)"></i>Before training</span><span><i style="--c:var(--blue)"></i>After training</span></div><div id="check"></div>
 <figcaption>The first row is the chance that the turn after an action asks for an observation or a crop. The other rows are shares of all tool calls. All in %, on 40 LIBERO tasks.</figcaption></figure>
 <h3>Reasoning efficiency improves with training</h3>
@@ -490,29 +490,29 @@ pre{position:relative;background:var(--panel);border:1px solid var(--line);borde
 footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 </style>
 <h2 id="next"><i>06</i><span>From 3.84 hours to 30,000: scaling embodied agents has only just begun</span></h2>
-<p>We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboRFM has learned from 3.84 of them.</p>
+<p>We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboFM has learned from 3.84 of them.</p>
 <figure>
-  <div role="img" aria-label="RoboCasa success rate against demonstration hours. Measured: 32.7% for the base model and 41.8% for RoboRFM at 3.84 hours. An illustrative dashed curve continues to the roughly 30,000 hours available">
+  <div role="img" aria-label="RoboCasa success rate against demonstration hours. Measured: 32.7% for the base model and 41.8% for RoboFM at 3.84 hours. An illustrative dashed curve continues to the roughly 30,000 hours available">
     <div class="grow">
       <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 67.3L11.7 58.2C45 55 60 36 89.5 26V100H0Z" fill="#e4ecf6"/><path d="M0 67.3L11.7 58.2" fill="none" stroke="#1a5fb4" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M11.7 58.2C45 55 60 36 89.5 26" fill="none" stroke="#1a5fb4" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg>
       <b class="now" style="left:0;top:67.3%;border-color:var(--mute);background:var(--mute)"></b><b class="now" style="left:11.7%;top:58.2%"></b><b style="left:89.5%;top:26%"></b>
       <span style="left:0;top:0;color:var(--soft)">RoboCasa success rate</span>
       <span style="left:0;top:81%;padding-left:8px"><strong style="display:inline">32.7%</strong> base model</span>
-      <span style="left:17%;top:62%"><strong>41.8% at 3.84 h</strong>RoboRFM today</span>
+      <span style="left:17%;top:62%"><strong>41.8% at 3.84 h</strong>RoboFM today</span>
       <span style="right:0;top:0;text-align:right"><strong>About 30,000 h</strong>already recorded</span>
     </div>
     <div class="hours"><span style="left:0">0</span><span style="left:20%">10</span><span style="left:40%">100</span><span style="left:60%">1,000</span><span style="left:80%">10,000</span><span style="left:100%">100,000</span></div>
     <div class="unit">Hours of demonstrations, log scale after 0</div>
   </div>
-  <figcaption>RoboCasa non-mobile tasks (OOD, 208 episodes) as an example. The two filled points are measured; RoboRFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.</figcaption>
+  <figcaption>RoboCasa non-mobile tasks (OOD, 208 episodes) as an example. The two filled points are measured; RoboFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.</figcaption>
 </figure>
 <p>Different people solve the same task differently. After a slip, one demonstrator moves the grasp point and another steadies the object with a second hand. Our next step is to scale A2T across many more demonstrators so the model can learn from that variety.</p>
-<p>Demonstrations also set a ceiling. We plan to use RoboRFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.</p>
+<p>Demonstrations also set a ceiling. We plan to use RoboFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.</p>
 
 <h2 id="cite">Citation</h2>
 <!-- CITATION: update author, year and venue at release -->
-<pre id="bib">@misc{roborfm2026,
-  title  = {RoboRFM: An Open-Weight Model that Learns
+<pre id="bib">@misc{robofm2026,
+  title  = {RoboFM: An Open-Weight Model that Learns
             Robot-Use Capabilities from Action
             Demonstrations},
   author = {Anonymous},
@@ -520,19 +520,19 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 }</pre>
 <p><button id="copy">Copy BibTeX</button></p>
 </main>
-<footer>RoboRFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.</footer>
+<footer>RoboFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.</footer>
 
-<script src="assets/traces.js?v=1231c"></script>
+<script src="assets/traces.js?v=1231d"></script>
 <script>
 {
 // ---------- All reported numbers live here ----------
-const PAIRS = [ // name, detail, base %, RoboRFM %
+const PAIRS = [ // name, detail, base %, RoboFM %
   ['LIBERO','200 episodes',29.0,52.0],
   ['RoboTwin 2.0','250 episodes',40.0,51.6],
   ['RoboDojo','84 episodes',8.3,23.8],
   ['RoboCasa','OOD, 208 episodes',32.7,41.8],
   ['RoboCasa mobile','OOD, 52 episodes',17.3,26.9]];
-const AGENTS = ['RoboRFM','Fast-RUA','PEAR','OpenETA'];
+const AGENTS = ['RoboFM','Fast-RUA','PEAR','OpenETA'];
 const BENCH = [ // name, note, scores in AGENTS order
   ['RoboDojo','',[23.8,16.7,4.8,0.0]],
   ['RoboTwin 2.0','',[51.6,41.2,5.6,1.6]],
@@ -634,12 +634,12 @@ const pair=(n,d,bars)=>`<div class="pair"><div>${n}<small>${d}</small></div><div
 const rank=(name,extra=[])=>{const v=BENCH.find(x=>x[0]===name)[2]; // every score for one benchmark, highest first
   return [...AGENTS.map((n,i)=>[n,v[i]]),['Base model',PAIRS.find(x=>x[0]===name)[2]],...extra].sort((p,q)=>q[1]-p[1])};
 const one=(id,name,extra)=>{const w=rank(name,extra);$(id).className='one';
-  $(id).innerHTML=w.map(([n,v])=>`<div class="b${n==='RoboRFM'?' us':n==='GPT-6 Astra'?' gpt':''}"><span>${n}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')};
+  $(id).innerHTML=w.map(([n,v])=>`<div class="b${n==='RoboFM'?' us':n==='GPT-6 Astra'?' gpt':''}"><span>${n}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')};
 
 $('gain').innerHTML=['RoboDojo','LIBERO','RoboTwin 2.0','RoboCasa','RoboCasa mobile'].map((n,i)=>{const[,,a,b]=PAIRS.find(p=>p[0]===n),w=(v,c)=>`<div class="b ${c}"><u style="width:${v/60*100}%"></u><span>${f1(v)}</span></div>`,up=(l,v)=>`<dt>${l}</dt><dd>+${(b-v).toFixed(1)}</dd>`;
   return `<div class="gain${i?'':' lead'}"><b>${n}</b><div>${w(b,'us')}${i?'':w(ASTRA,'gpt')}${w(a,'')}</div><dl>${i?'':up('vs. GPT-6 Astra',ASTRA)}${up('vs. base model',a)}</dl></div>`}).join('');
 $('trio').innerHTML=['RoboDojo','RoboTwin 2.0','RoboCasa','RoboCasa mobile'].map(n=>{const w=BENCH.find(x=>x[0]===n)[2].map((v,i)=>[AGENTS[i],v]).sort((p,q)=>q[1]-p[1]);
-  return `<div><h5>${n}</h5><div class="one">${w.map(([a,v])=>`<div class="b${a==='RoboRFM'?' us':''}"><span>${a}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')}</div></div>`}).join('');
+  return `<div><h5>${n}</h5><div class="one">${w.map(([a,v])=>`<div class="b${a==='RoboFM'?' us':''}"><span>${a}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')}</div></div>`}).join('');
 $('check').innerHTML=CHECK.map(([n,a,b])=>`<div class="pair"><div>${n}</div><div>${bar(a,0,70)}${bar(b,1,70)}</div></div>`).join('');
 one('casa1','RoboCasa');one('casa2','RoboCasa mobile');
 const dots=(n,on,c)=>Array.from({length:n},(_,k)=>`<i class="${k<on?'on':''}" style="--on:${c}"></i>`).join('');
@@ -658,7 +658,7 @@ $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writ
   catch{getSelection().selectAllChildren($('bib'));b.textContent='Selected, press Ctrl or ⌘ + C'}setTimeout(()=>b.textContent='Copy BibTeX',2500)};
 }
 </script>
-<script src="assets/zh.js?v=1231c"></script>
-<script src="assets/lang.js?v=1231c"></script>
+<script src="assets/zh.js?v=1231d"></script>
+<script src="assets/lang.js?v=1231d"></script>
 </body>
 </html>

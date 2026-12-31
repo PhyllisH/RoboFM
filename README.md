@@ -1,4 +1,4 @@
-# RoboRFM project page
+# RoboFM project page
 
 A static site with no build step. Draft: numbers and text may still change.
 

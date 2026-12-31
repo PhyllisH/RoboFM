@@ -7,8 +7,8 @@ window.ZH = {
     "方法",
   "Generalization":
     "泛化",
-  "RoboRFM generalizes across environments and tasks, and is compatible with both harnesses":
-    "RoboRFM 能跨环境、跨任务泛化，并适配两种 Harness",
+  "RoboFM generalizes across environments and tasks, and is compatible with both harnesses":
+    "RoboFM 能跨环境、跨任务泛化，并适配两种 Harness",
   "Real world":
     "真机",
   "Results":
@@ -21,8 +21,8 @@ window.ZH = {
     "引用",
   "Contents":
     "目录",
-  "An open-weight model that learns <span class=\"keep\">robot-use</span> capabilities from action demonstrations":
-    "从动作演示中学会操作机器人的开放权重模型",
+  "An open-weight robot foundation model that learns <span class=\"keep\">robot-use</span> capabilities from action demonstrations":
+    "开放权重的机器人基础模型，从动作演示中学会操作机器人",
   "of demonstrations used, from about 30,000 hours available":
     "用到的演示时长，现有演示约 3 万小时",
   "active parameters per token, on the Pareto frontier of open-weight robot-use agents (RUAs)":
@@ -35,40 +35,40 @@ window.ZH = {
     "OOD 测试中的开放权重 RUA",
   "outperforming PEAR and OpenETA":
     "超过 PEAR 和 OpenETA",
-  "We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.":
-    "我们推出 <strong>RoboRFM</strong>，一个开放权重的机器人基础模型，通过观察、推理和调用工具来操作机器人。这些能力来自现有的动作演示：<strong>RoboRFM-A2T</strong>（Action-to-Trajectory）找出演示中的关键决策，重建背后的工具调用，再为每一次调用写出推理。",
-  "With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboRFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.":
-    "只用 3.84 小时演示，加上 Agent 交互记录和辅助数据，RoboRFM 在全部四个仿真评测上都超过了基座模型 Qwen4-35A3。五项测试的平均成功率达到 <strong>39.2%</strong>，基座模型为 25.5%，最强的 27B Agent 为 36.2%。",
-  "It also reasons through unseen tasks. RoboRFM transfers zero-shot to RoboCasa kitchens it never saw. On a real robot, the same checkpoint completes five tasks, noticing its own failures and trying again.":
-    "面对没见过的任务，它同样能推理。RoboRFM 零样本迁移到从未见过的 RoboCasa 厨房；在真机上，同一个检查点完成了五项任务，途中能发现自己的失误并重新尝试。",
-  "RoboRFM-A2T turned 3.84 hours of demonstrations into 843 trajectories. We mixed in 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 on the mix to get RoboRFM.":
-    "RoboRFM-A2T 用 3.84 小时演示合成 843 条轨迹，混入 2,276 条 Agent 交互记录、工具示例和辅助问答，监督微调 Qwen4-35A3，得到 RoboRFM。",
+  "We introduce <strong>RoboFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.":
+    "我们推出 <strong>RoboFM</strong>，一个开放权重的机器人基础模型，通过观察、推理和调用工具来操作机器人。这些能力来自现有的动作演示：<strong>RoboFM-A2T</strong>（Action-to-Trajectory）找出演示中的关键决策，重建背后的工具调用，再为每一次调用写出推理。",
+  "With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.":
+    "只用 3.84 小时演示，加上 Agent 交互记录和辅助数据，RoboFM 在全部四个仿真评测上都超过了基座模型 Qwen4-35A3。五项测试的平均成功率达到 <strong>39.2%</strong>，基座模型为 25.5%，最强的 27B Agent 为 36.2%。",
+  "It also reasons through unseen tasks. RoboFM transfers zero-shot to RoboCasa kitchens it never saw. On a real robot, the same checkpoint completes five tasks, noticing its own failures and trying again.":
+    "面对没见过的任务，它同样能推理。RoboFM 零样本迁移到从未见过的 RoboCasa 厨房；在真机上，同一个检查点完成了五项任务，途中能发现自己的失误并重新尝试。",
+  "RoboFM-A2T turned 3.84 hours of demonstrations into 843 trajectories. We mixed in 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 on the mix to get RoboFM.":
+    "RoboFM-A2T 用 3.84 小时演示合成 843 条轨迹，混入 2,276 条 Agent 交互记录、工具示例和辅助问答，监督微调 Qwen4-35A3，得到 RoboFM。",
   "From 3.84 hours to 30,000: scaling embodied agents has only just begun":
     "从 3.84 小时到 3 万小时，具⁠身 Agent 的 Scaling 才刚刚开始",
-  "We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboRFM has learned from 3.84 of them.":
-    "据我们估算，现有的机器人演示约有 3 万小时，RoboRFM 只用了其中的 3.84 小时。",
+  "We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboFM has learned from 3.84 of them.":
+    "据我们估算，现有的机器人演示约有 3 万小时，RoboFM 只用了其中的 3.84 小时。",
   "41.8% at 3.84 h":
     "3.84 小时，41.8%",
-  "RoboCasa success rate against demonstration hours. Measured: 32.7% for the base model and 41.8% for RoboRFM at 3.84 hours. An illustrative dashed curve continues to the roughly 30,000 hours available":
-    "RoboCasa 成功率与演示时长的关系。实测：基座模型 32.7%，3.84 小时的 RoboRFM 为 41.8%。示意虚线延伸至约 3 万小时。",
-  "RoboRFM improves on its base model, Qwen4-35A3, in every environment. On RoboDojo it nearly triples the base model’s success, from 8.3% to 23.8%, and passes the 22.5% published for GPT-6 Astra.":
-    "在每个环境中，RoboRFM 都超过了基座模型 Qwen4-35A3。在 RoboDojo 上，成功率从 8.3% 提高到 23.8%，接近原来的三倍，也超过了 GPT-6 Astra 公布的 22.5%。",
+  "RoboCasa success rate against demonstration hours. Measured: 32.7% for the base model and 41.8% for RoboFM at 3.84 hours. An illustrative dashed curve continues to the roughly 30,000 hours available":
+    "RoboCasa 成功率与演示时长的关系。实测：基座模型 32.7%，3.84 小时的 RoboFM 为 41.8%。示意虚线延伸至约 3 万小时。",
+  "RoboFM improves on its base model, Qwen4-35A3, in every environment. On RoboDojo it nearly triples the base model’s success, from 8.3% to 23.8%, and passes the 22.5% published for GPT-6 Astra.":
+    "在每个环境中，RoboFM 都超过了基座模型 Qwen4-35A3。在 RoboDojo 上，成功率从 8.3% 提高到 23.8%，接近原来的三倍，也超过了 GPT-6 Astra 公布的 22.5%。",
   "Outperforms GPT-6 Astra on RoboDojo, and its base model in every environment":
     "RoboDojo 上超过 GPT-6 Astra，每个环境都超过基座模型",
   "Outperforms 27B agents with a ninth of the active parameters":
     "激活参数只有九分之一，超过 27B 的 Agent",
-  "Averaged over all five settings, RoboRFM reaches 39.2%. Fast-RUA, the strongest 27B robot-use agent (RUA), reaches 36.2% with nine times as many active parameters.":
-    "五项测试平均下来，RoboRFM 的成功率为 39.2%。最强的 27B 机器人 Agent（RUA）Fast-RUA 为 36.2%，激活参数却是它的九倍。",
-  "Mean success against active parameters. RoboRFM reaches 39.2% with 3B active parameters, up from 25.5% for its base model. Fast-RUA reaches 36.2%, PEAR 18.3% and OpenETA 17.8% with 27B.":
-    "平均成功率与激活参数的关系。RoboRFM 激活 3B 参数，平均成功率 39.2%，基座模型为 25.5%。27B 的 Fast-RUA 为 36.2%，PEAR 为 18.3%，OpenETA 为 17.8%。",
+  "Averaged over all five settings, RoboFM reaches 39.2%. Fast-RUA, the strongest 27B robot-use agent (RUA), reaches 36.2% with nine times as many active parameters.":
+    "五项测试平均下来，RoboFM 的成功率为 39.2%。最强的 27B 机器人 Agent（RUA）Fast-RUA 为 36.2%，激活参数却是它的九倍。",
+  "Mean success against active parameters. RoboFM reaches 39.2% with 3B active parameters, up from 25.5% for its base model. Fast-RUA reaches 36.2%, PEAR 18.3% and OpenETA 17.8% with 27B.":
+    "平均成功率与激活参数的关系。RoboFM 激活 3B 参数，平均成功率 39.2%，基座模型为 25.5%。27B 的 Fast-RUA 为 36.2%，PEAR 为 18.3%，OpenETA 为 17.8%。",
   "On RoboDojo, RoboTwin and both RoboCasa settings, it leads all three 27B robot-use agents.":
     "在 RoboDojo、RoboTwin 和两项 RoboCasa 测试上，它领先全部三个 27B 机器人 Agent。",
-  "Task success rate (%), each chart on its own scale. RoboRFM activates 3B parameters per token; the other agents activate 27B.":
-    "任务成功率（%），每张图刻度不同。RoboRFM 处理每个 token 时激活 3B 参数，其他 Agent 为 27B。",
+  "Task success rate (%), each chart on its own scale. RoboFM activates 3B parameters per token; the other agents activate 27B.":
+    "任务成功率（%），每张图刻度不同。RoboFM 处理每个 token 时激活 3B 参数，其他 Agent 为 27B。",
   "Generalizes to OOD scenarios, while PEAR and OpenETA do not":
     "能泛化到分布外（OOD）场景，PEAR 和 OpenETA 则不能",
-  "To compare agents fairly, we divide each score by GPT-6 Astra’s on the same benchmark. On out-of-distribution (OOD) benchmarks, which it never trained on, RoboRFM keeps <strong>78%</strong> of its LIBERO level. PEAR keeps 5% and OpenETA 6%.":
-    "为了公平比较，我们把每个得分除以 GPT-6 Astra 在同一评测上的得分。在从未训练过的分布外（OOD）评测上，RoboRFM 保留了 LIBERO 水平的 <strong>78%</strong>，PEAR 只剩 5%，OpenETA 只剩 6%。",
+  "To compare agents fairly, we divide each score by GPT-6 Astra’s on the same benchmark. On out-of-distribution (OOD) benchmarks, which it never trained on, RoboFM keeps <strong>78%</strong> of its LIBERO level. PEAR keeps 5% and OpenETA 6%.":
+    "为了公平比较，我们把每个得分除以 GPT-6 Astra 在同一评测上的得分。在从未训练过的分布外（OOD）评测上，RoboFM 保留了 LIBERO 水平的 <strong>78%</strong>，PEAR 只剩 5%，OpenETA 只剩 6%。",
   "We gave the same checkpoint five requests on a Franka Research 3 arm, a setup that does not appear in its post-training data. There was no fine-tuning for the tasks or the arm. Pick a task, then click any thought to jump to that moment.":
     "我们把同一个检查点装到后训练中没用过的 Franka Research 3 机械臂上，直接下达五条指令，没有针对这些任务或这台机械臂做任何微调。选一项任务，再点击任意一步推理，就能跳到对应的画面。",
   "What training taught us":
@@ -89,8 +89,8 @@ window.ZH = {
     "RoboCasa 成功率",
   "It learns to check its own work":
     "它学会了检查自己的结果",
-  "As training goes on, RoboRFM looks more and moves less. After an action, it is far more likely to look at the result before doing anything else.":
-    "随着训练推进，RoboRFM 看得更多，动得更少。每做完一个动作，它更常先看看结果，再决定下一步。",
+  "As training goes on, RoboFM looks more and moves less. After an action, it is far more likely to look at the result before doing anything else.":
+    "随着训练推进，RoboFM 看得更多，动得更少。每做完一个动作，它更常先看看结果，再决定下一步。",
   "Before training":
     "训练前",
   "After training":
@@ -103,8 +103,8 @@ window.ZH = {
     "从第 200 步到第 541 步，每轮推理缩短 30%，总输出减少 36%，却在同一组 40 项 LIBERO 任务中多完成了 4 项。在此之前，成功率先降到基座模型以下，随后推理增长到每轮约 3,000 个 token，成功率也随之回升。",
   "Harnesses: one checkpoint works through two interfaces":
     "Harness：同一个检查点，两种接口都能用",
-  "An agent reaches the robot through an interface, called a harness. RoboX takes structured tool calls, and CaPtain runs Python code. PEAR and OpenETA do well on one and almost fail on the other. RoboRFM, trained on both, comes second on each.":
-    "Agent 通过接口（Harness）操作机器人：RoboX 接收结构化的工具调用，CaPtain 运行 Python 代码。PEAR 和 OpenETA 在其中一种上表现很好，换到另一种几乎全部失败。RoboRFM 两种都训练过，在两边都排第二。",
+  "An agent reaches the robot through an interface, called a harness. RoboX takes structured tool calls, and CaPtain runs Python code. PEAR and OpenETA do well on one and almost fail on the other. RoboFM, trained on both, comes second on each.":
+    "Agent 通过接口（Harness）操作机器人：RoboX 接收结构化的工具调用，CaPtain 运行 Python 代码。PEAR 和 OpenETA 在其中一种上表现很好，换到另一种几乎全部失败。RoboFM 两种都训练过，在两边都排第二。",
   "Works with":
     "能用的接口",
   "Both":
@@ -125,18 +125,18 @@ window.ZH = {
     "直接执行动作",
   "keeps":
     "保留",
-  "Task success rate (%), all bars on the same scale; increases are in percentage points. RoboRFM and its base model use the same number of episodes on each benchmark: 84, 200, 250, 208 and 52. GPT-6 Astra’s score is its published one.":
-    "任务成功率（%），所有条形使用同一刻度，增幅单位为百分点。RoboRFM 和基座模型在每项评测上的测试次数相同，依次为 84、200、250、208 和 52 次。GPT-6 Astra 为公布结果。",
+  "Task success rate (%), all bars on the same scale; increases are in percentage points. RoboFM and its base model use the same number of episodes on each benchmark: 84, 200, 250, 208 and 52. GPT-6 Astra’s score is its published one.":
+    "任务成功率（%），所有条形使用同一刻度，增幅单位为百分点。RoboFM 和基座模型在每项评测上的测试次数相同，依次为 84、200、250、208 和 52 次。GPT-6 Astra 为公布结果。",
   "New environments: RoboCasa kitchens it has never seen":
     "新环境：走进没见过的 RoboCasa 厨房",
   "RoboCasa contributes no trajectories to training, so it is the <strong>out-of-distribution (OOD)</strong> test.":
     "后训练没有用过任何 RoboCasa 的操作轨迹，因此它是<strong>分布外（OOD）</strong>测试。",
-  "In the non-mobile tasks, the arm works from a fixed position. RoboRFM completes <strong>87 of 208</strong> episodes (41.8%), up from 68 (32.7%) for its base model, a gain of <strong>9.1 points</strong>.":
-    "非移动操作中，底座不动，只用机械臂。RoboRFM 在 208 次测试中成功了 <strong>87 次</strong>（41.8%），基座模型为 68 次（32.7%），提高了 <strong>9.1 个百分点</strong>。",
+  "In the non-mobile tasks, the arm works from a fixed position. RoboFM completes <strong>87 of 208</strong> episodes (41.8%), up from 68 (32.7%) for its base model, a gain of <strong>9.1 points</strong>.":
+    "非移动操作中，底座不动，只用机械臂。RoboFM 在 208 次测试中成功了 <strong>87 次</strong>（41.8%），基座模型为 68 次（32.7%），提高了 <strong>9.1 个百分点</strong>。",
   "New tasks: mobile manipulation, which training never showed":
     "新任务：移动操作，训练中从没有示例",
-  "When a target is out of reach, the robot has to drive its base before it reaches out. Our training trajectories never show base control, yet RoboRFM completes <strong>14 of 52</strong> episodes (26.9%), up from 9 (17.3%), a gain of <strong>9.6 points</strong>.":
-    "目标够不着，得先挪动底座再伸手。尽管训练轨迹里没有底座控制示例，RoboRFM 在 52 次测试中仍成功了 <strong>14 次</strong>（26.9%），基座模型为 9 次（17.3%），提高了 <strong>9.6 个百分点</strong>。",
+  "When a target is out of reach, the robot has to drive its base before it reaches out. Our training trajectories never show base control, yet RoboFM completes <strong>14 of 52</strong> episodes (26.9%), up from 9 (17.3%), a gain of <strong>9.6 points</strong>.":
+    "目标够不着，得先挪动底座再伸手。尽管训练轨迹里没有底座控制示例，RoboFM 在 52 次测试中仍成功了 <strong>14 次</strong>（26.9%），基座模型为 9 次（17.3%），提高了 <strong>9.6 个百分点</strong>。",
   "Base model (Qwen4-35A3)":
     "基座模型（Qwen4-35A3）",
   "vs. base model":
@@ -148,25 +148,25 @@ window.ZH = {
   "Bringing 30,000 hours of demonstrations back to life":
     "让 3 万小时演示数据“起死回生”",
   "From actions to agentic trajectories with reasoning":
-    "RoboRFM-A2T 怎么把动作“反向编译”成思考轨迹？",
+    "RoboFM-A2T 怎么把动作“反向编译”成思考轨迹？",
   "<strong>Why can’t demonstrations be used as they are?</strong> A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.":
     "<strong>为什么演示数据不能直接用？</strong>以交换红蓝两块 T 形积木的位置为例，演示记录了相机画面和机械臂到达的坐标，却没说操作者是怎么根据画面确定这些坐标的。直接用原始动作训练视觉语言模型，就像只给答案，不给解题过程。",
-  "<strong>How do we do it?</strong> RoboRFM-A2T turns robot action demonstrations into multi-turn agentic trajectories through a five-stage pipeline.":
-    "<strong>我们怎么做的？</strong>RoboRFM-A2T 通过五阶段流水线，把机器人动作演示转化为多轮 Agent 轨迹。",
-  "<i>02</i><span>With 3B active parameters, RoboRFM is on the <mark>Pareto frontier of open-weight RUAs</mark></span>":
-    "<i>02</i><span>仅激活 3B 参数，RoboRFM 站上<mark>开放权重 RUA 的帕累托前沿</mark></span>",
+  "<strong>How do we do it?</strong> RoboFM-A2T turns robot action demonstrations into multi-turn agentic trajectories through a five-stage pipeline.":
+    "<strong>我们怎么做的？</strong>RoboFM-A2T 通过五阶段流水线，把机器人动作演示转化为多轮 Agent 轨迹。",
+  "<i>02</i><span>With 3B active parameters, RoboFM is on the <mark>Pareto frontier of open-weight RUAs</mark></span>":
+    "<i>02</i><span>仅激活 3B 参数，RoboFM 站上<mark>开放权重 RUA 的帕累托前沿</mark></span>",
   "Real world: five tasks it never practiced, on a real robot":
     "真机：接到五项没练过的任务",
   "Failure recovery and multi-source action demonstrations help":
     "失败纠错和多来源的动作演示都有帮助",
-  "Task success rate (%) on non-mobile tasks, 208 episodes per model. In the video, RoboRFM moves food from the counter to the blender.":
-    "非移动操作的任务成功率（%），每个模型测 208 次。视频中，RoboRFM 从台面抓起食材，放进搅拌机。",
-  "Task success rate (%) on mobile tasks, 52 episodes per model. In the video, RoboRFM drives to the fridge and pushes the door shut.":
-    "移动操作的任务成功率（%），每个模型测 52 次。视频中，RoboRFM 开到冰箱旁，把门推合。",
+  "Task success rate (%) on non-mobile tasks, 208 episodes per model. In the video, RoboFM moves food from the counter to the blender.":
+    "非移动操作的任务成功率（%），每个模型测 208 次。视频中，RoboFM 从台面抓起食材，放进搅拌机。",
+  "Task success rate (%) on mobile tasks, 52 episodes per model. In the video, RoboFM drives to the fridge and pushes the door shut.":
+    "移动操作的任务成功率（%），每个模型测 52 次。视频中，RoboFM 开到冰箱旁，把门推合。",
   "<strong>It fills in what the request leaves out.</strong> Asked for a book related to a film starring Anne Hathaway, the model <button class=\"jump\" data-j=\"books,5.5\">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class=\"jump\" data-j=\"weigh,4\">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class=\"jump\" data-j=\"drawer,6.5\">why it would be told to close the drawer</button> if the tool stayed on top.":
     "<strong>指令没说的，它自己补上。</strong>要找一本和安妮·海瑟薇主演的电影有关的书，模型<button class=\"jump\" data-j=\"books,5.5\">想到了《穿普拉达的女王》</button>，选中了印着“PRADA”的那本。要称最酸的水果，它<button class=\"jump\" data-j=\"weigh,4\">选了柠檬</button>。抽屉任务的指令有两种理解：螺丝刀可以留在柜子上，也可以放进抽屉里。模型反问自己：如果工具一直留在上面，<button class=\"jump\" data-j=\"drawer,6.5\">最后为什么要关抽屉</button>？",
-  "<strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboRFM <button class=\"jump\" data-j=\"books,51\">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class=\"jump\" data-j=\"books,55.5\">goes in lower</button>. On the whiteboard, it <button class=\"jump\" data-j=\"whiteboard,110\">finds the G intact after two passes</button> and changes the height of the eraser.":
-    "<strong>没做成，它看得出来。</strong>第一次抓书，抓了个空。RoboRFM <button class=\"jump\" data-j=\"books,51\">发现书还在原地</button>，推断是指垫从书的上边缘滑脱了，于是<button class=\"jump\" data-j=\"books,55.5\">降低高度再抓</button>。擦白板时，它<button class=\"jump\" data-j=\"whiteboard,110\">擦了两遍，发现 G 依然完整</button>，便调整了板擦的高度。",
+  "<strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboFM <button class=\"jump\" data-j=\"books,51\">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class=\"jump\" data-j=\"books,55.5\">goes in lower</button>. On the whiteboard, it <button class=\"jump\" data-j=\"whiteboard,110\">finds the G intact after two passes</button> and changes the height of the eraser.":
+    "<strong>没做成，它看得出来。</strong>第一次抓书，抓了个空。RoboFM <button class=\"jump\" data-j=\"books,51\">发现书还在原地</button>，推断是指垫从书的上边缘滑脱了，于是<button class=\"jump\" data-j=\"books,55.5\">降低高度再抓</button>。擦白板时，它<button class=\"jump\" data-j=\"whiteboard,110\">擦了两遍，发现 G 依然完整</button>，便调整了板擦的高度。",
   "<strong>It checks before calling a job finished.</strong> While drying the plate, the model lifts the tissue after each stroke and <button class=\"jump\" data-j=\"plate,96.5\">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class=\"jump\" data-j=\"plate,169.5\">water or the plate’s own texture</button>, and views it from another angle.":
     "<strong>确认做好了，才算完成。</strong>擦盘子时，模型每擦一下就抬起纸巾，<button class=\"jump\" data-j=\"plate,96.5\">看看还有没有水</button>。后来它还要判断一块深色痕迹<button class=\"jump\" data-j=\"plate,169.5\">是水，还是盘子本身的纹理</button>，于是换了个角度再看。",
   "Today’s two ways to train it are both expensive":
@@ -195,8 +195,8 @@ window.ZH = {
     "让机器人把白板上的“AGI”变成“AI”，它要看出只需擦掉 G，找到能擦的工具，还要发现哪一次没有擦掉。完成这个任务，靠的是观察、推理、执行、检查的闭环。",
   "Asked for a book related to a film starring Anne Hathaway, the model <button class=\"jump\" data-j=\"books,5.5\">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class=\"jump\" data-j=\"weigh,4\">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class=\"jump\" data-j=\"drawer,6.5\">why it would be told to close the drawer</button> if the tool stayed on top.":
     "要找一本和安妮·海瑟薇主演的电影有关的书，模型<button class=\"jump\" data-j=\"books,5.5\">想到了《穿普拉达的女王》</button>，选中了印着“PRADA”的那本。要称最酸的水果，它<button class=\"jump\" data-j=\"weigh,4\">选了柠檬</button>。抽屉任务的指令有两种理解：螺丝刀可以留在柜子上，也可以放进抽屉里。模型反问自己：如果工具一直留在上面，<button class=\"jump\" data-j=\"drawer,6.5\">最后为什么要关抽屉</button>？",
-  "The first grasp on the book comes up empty. RoboRFM <button class=\"jump\" data-j=\"books,51\">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class=\"jump\" data-j=\"books,55.5\">goes in lower</button>. On the whiteboard, it <button class=\"jump\" data-j=\"whiteboard,110\">finds the G intact after two passes</button> and changes the height of the eraser.":
-    "第一次抓书，抓了个空。RoboRFM <button class=\"jump\" data-j=\"books,51\">发现书还在原地</button>，推断是指垫从书的上边缘滑脱了，于是<button class=\"jump\" data-j=\"books,55.5\">降低高度再抓</button>。擦白板时，它<button class=\"jump\" data-j=\"whiteboard,110\">擦了两遍，发现 G 依然完整</button>，便调整了板擦的高度。",
+  "The first grasp on the book comes up empty. RoboFM <button class=\"jump\" data-j=\"books,51\">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class=\"jump\" data-j=\"books,55.5\">goes in lower</button>. On the whiteboard, it <button class=\"jump\" data-j=\"whiteboard,110\">finds the G intact after two passes</button> and changes the height of the eraser.":
+    "第一次抓书，抓了个空。RoboFM <button class=\"jump\" data-j=\"books,51\">发现书还在原地</button>，推断是指垫从书的上边缘滑脱了，于是<button class=\"jump\" data-j=\"books,55.5\">降低高度再抓</button>。擦白板时，它<button class=\"jump\" data-j=\"whiteboard,110\">擦了两遍，发现 G 依然完整</button>，便调整了板擦的高度。",
   "While drying the plate, the model lifts the tissue after each stroke and <button class=\"jump\" data-j=\"plate,96.5\">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class=\"jump\" data-j=\"plate,169.5\">water or the plate’s own texture</button>, and views it from another angle.":
     "擦盘子时，模型每擦一下就抬起纸巾，<button class=\"jump\" data-j=\"plate,96.5\">看看还有没有水</button>。后来它还要判断一块深色痕迹<button class=\"jump\" data-j=\"plate,169.5\">是水，还是盘子本身的纹理</button>，于是换了个角度再看。",
   "“I want ‘AI’ on the whiteboard.”":
@@ -255,8 +255,8 @@ window.ZH = {
     "确认做好了，才算完成",
   "A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.":
     "以交换红蓝两块 T 形积木的位置为例，演示记录了相机画面和机械臂到达的坐标，却没说操作者是怎么根据画面确定这些坐标的。直接用原始动作训练视觉语言模型，就像只给答案，不给解题过程。",
-  "RoboRFM-A2T starts from where the arm ended up and works backwards. It finds the key decisions, reconstructs the tool calls an agent would have needed, and writes the reasoning that connects each observation to the next call.":
-    "RoboRFM-A2T 从机械臂最终到达的位置往回推：找出关键决策节点，补全 Agent 需要的工具调用，再写出从每次观测到下一次调用之间的推理。",
+  "RoboFM-A2T starts from where the arm ended up and works backwards. It finds the key decisions, reconstructs the tool calls an agent would have needed, and writes the reasoning that connects each observation to the next call.":
+    "RoboFM-A2T 从机械臂最终到达的位置往回推：找出关键决策节点，补全 Agent 需要的工具调用，再写出从每次观测到下一次调用之间的推理。",
   "“Pick up the two T-shaped blocks, swap their positions, and place them back with the correct orientations.”":
     "“拿起两块 T 形积木，交换它们的位置，并按正确的朝向放回去。”",
   "Key frame extraction":
@@ -293,22 +293,22 @@ window.ZH = {
     "RoboCasa 成功率",
   "base model":
     "基座模型",
-  "RoboRFM today":
-    "现在的 RoboRFM",
+  "RoboFM today":
+    "现在的 RoboFM",
   "About 30,000 h":
     "约 3 万小时",
   "already recorded":
     "已有演示",
   "Hours of demonstrations, log scale after 0":
     "演示时长（小时），0 之后为对数刻度",
-  "RoboCasa non-mobile tasks (OOD, 208 episodes) as an example. The two filled points are measured; RoboRFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.":
-    "以 RoboCasa 非移动操作（OOD，208 次测试）为例。两个实心点为实测结果；RoboRFM 的提升来自包括 Agent 交互记录在内的全部训练数据。可供学习的演示大约还有 7,800 倍。虚线仅示意我们预期的方向，不是实测结果，也不是预测。",
+  "RoboCasa non-mobile tasks (OOD, 208 episodes) as an example. The two filled points are measured; RoboFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.":
+    "以 RoboCasa 非移动操作（OOD，208 次测试）为例。两个实心点为实测结果；RoboFM 的提升来自包括 Agent 交互记录在内的全部训练数据。可供学习的演示大约还有 7,800 倍。虚线仅示意我们预期的方向，不是实测结果，也不是预测。",
   "Different people solve the same task differently. After a slip, one demonstrator moves the grasp point and another steadies the object with a second hand. Our next step is to scale A2T across many more demonstrators so the model can learn from that variety.":
     "同一个任务，不同的人会有不同的做法。抓取失手后，有人会换个抓取点，也有人会伸出另一只手托住物体。接下来，我们计划把 A2T 用到更多人的演示上，让模型从多样的做法中学习。",
-  "Demonstrations also set a ceiling. We plan to use RoboRFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.":
-    "演示本身也有上限。我们计划以 RoboRFM 为起点进行强化学习，让它在反复尝试和纠错中持续进化，只在需要时才展开长推理。",
-  "RoboRFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.":
-    "RoboRFM 由 Qwen4-35A3 微调而来。机器人视频经过加速，倍速见画面标注。",
+  "Demonstrations also set a ceiling. We plan to use RoboFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.":
+    "演示本身也有上限。我们计划以 RoboFM 为起点进行强化学习，让它在反复尝试和纠错中持续进化，只在需要时才展开长推理。",
+  "RoboFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.":
+    "RoboFM 由 Qwen4-35A3 微调而来。机器人视频经过加速，倍速见画面标注。",
   "Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential":
     "概览影片：目标、训练数据为何稀缺、A2T 如何把 3 万小时演示变成推理轨迹、结果与潜力",
   "Film chapters":
@@ -365,8 +365,8 @@ window.ZH = {
     "位置可达，夹住并提起来。",
   "Did the block rise with the gripper?":
     "积木跟着夹爪升起来了吗？",
-  "RoboRFM-A2T takes a recorded demonstration, here swapping two T-shaped blocks, and returns a multi-turn trajectory in which each tool call comes with its reasoning. Signal curves and example turns are illustrative.":
-    "RoboRFM-A2T 把录下的演示（这里的例子是交换两个 T 形块）转化为多轮轨迹，每次工具调用都配有推理。信号曲线和示例轮次仅为示意。",
+  "RoboFM-A2T takes a recorded demonstration, here swapping two T-shaped blocks, and returns a multi-turn trajectory in which each tool call comes with its reasoning. Signal curves and example turns are illustrative.":
+    "RoboFM-A2T 把录下的演示（这里的例子是交换两个 T 形块）转化为多轮轨迹，每次工具调用都配有推理。信号曲线和示例轮次仅为示意。",
   "Demonstration":
     "演示",
   "decision intervals":
@@ -471,8 +471,8 @@ window.ZH = {
     "辅助数据",
   "localization, visual QA, video":
     "定位、视觉问答、视频",
-  "RoboRFM-A2T splits a demonstration into decision intervals, here from swapping two T-shaped blocks. It grounds each interval in six facts and adds the queries an agent would need around the recorded actions. A vision-language model (VLM) then explains each call from the evidence available at that turn. Signal curves and object masks are illustrative.":
-    "RoboRFM-A2T 把演示切成一个个决策区间，这里的例子是交换两个 T 形块。它为每个区间确定六项事实，并在录下的动作前后补上 Agent 需要的查询，再由视觉语言模型（VLM）根据当时已有的证据解释每次调用。信号曲线和物体掩码仅为示意。",
+  "RoboFM-A2T splits a demonstration into decision intervals, here from swapping two T-shaped blocks. It grounds each interval in six facts and adds the queries an agent would need around the recorded actions. A vision-language model (VLM) then explains each call from the evidence available at that turn. Signal curves and object masks are illustrative.":
+    "RoboFM-A2T 把演示切成一个个决策区间，这里的例子是交换两个 T 形块。它为每个区间确定六项事实，并在录下的动作前后补上 Agent 需要的查询，再由视觉语言模型（VLM）根据当时已有的证据解释每次调用。信号曲线和物体掩码仅为示意。",
   "The model did not learn a short style: trained on one-sentence reasons of about 40 tokens, it still writes 2,137 per turn. Trained to reason as an agent does, it writes 22.7% fewer, does better on RoboTwin and matches on RoboCasa.":
     "模型没有学会简短的写法：用约 40 个 token 的一句话理由训练，实际使用时每轮仍会写出 2,137 个。改用 Agent 式推理训练后，推理 token 少了 22.7%，RoboTwin 成功率更高，RoboCasa 持平。",
   "Mean task success (%) over RoboDojo, LIBERO, RoboTwin and the two RoboCasa settings, by active parameters per token (log scale). LLM-based agents only.":
@@ -495,8 +495,8 @@ window.ZH = {
     "OOD 上",
   "OOD":
     "OOD",
-  "Success relative to GPT-6 Astra. RoboRFM scores 65 on LIBERO, 106 on RoboDojo and 85 on RoboTwin, then 60 and 40 on the RoboCasa settings outside its training. PEAR falls from 97 on LIBERO to 9, 2 and 3 outside its training. OpenETA falls from 92 to 0, 3, 8 and 11.":
-    "相对 GPT-6 Astra 的成功率。RoboRFM 在 LIBERO 为 65，RoboDojo 为 106，RoboTwin 为 85，训练之外的两项 RoboCasa 为 60 和 40。PEAR 从 LIBERO 的 97 降到训练之外的 9、2 和 3。OpenETA 从 92 降到 0、3、8 和 11。",
+  "Success relative to GPT-6 Astra. RoboFM scores 65 on LIBERO, 106 on RoboDojo and 85 on RoboTwin, then 60 and 40 on the RoboCasa settings outside its training. PEAR falls from 97 on LIBERO to 9, 2 and 3 outside its training. OpenETA falls from 92 to 0, 3, 8 and 11.":
+    "相对 GPT-6 Astra 的成功率。RoboFM 在 LIBERO 为 65，RoboDojo 为 106，RoboTwin 为 85，训练之外的两项 RoboCasa 为 60 和 40。PEAR 从 LIBERO 的 97 降到训练之外的 9、2 和 3。OpenETA 从 92 降到 0、3、8 和 11。",
   "Benchmarks in training":
     "训练过的评测",
   "Out of distribution (OOD)":
