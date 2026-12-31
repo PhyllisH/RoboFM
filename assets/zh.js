@@ -203,8 +203,10 @@ window.ZH = {
     "“我想在白板上看到 AI。”",
   "Pause":
     "暂停",
-  "Anonymous authors":
-    "匿名作者",
+  "<span class=\"keep\"><sup>1</sup>Shanghai Jiao Tong University</span> <span class=\"keep\"><sup>2</sup>Fudan University</span> <span class=\"keep\"><sup>3</sup>University of Michigan, Ann Arbor</span>":
+    "<span class=\"keep\"><sup>1</sup>上海交通大学</span> <span class=\"keep\"><sup>2</sup>复旦大学</span> <span class=\"keep\"><sup>3</sup>密歇根大学安娜堡分校</span>",
+  "<span class=\"keep\"><sup>*</sup>Equal contribution</span> <span class=\"keep\"><sup>†</sup>Project lead</span>":
+    "<span class=\"keep\"><sup>*</sup>共同一作</span> <span class=\"keep\"><sup>†</sup>项目负责人</span>",
   "Watch it reason, step by step":
     "逐步查看它的推理过程",
   "Paper":

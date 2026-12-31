@@ -2,7 +2,7 @@
 
 A static site with no build step. Draft: numbers and text may still change.
 
-**Website: https://phyllish.github.io/RoboRFM/** (add `#zh` for Chinese)
+**Website: https://phyllish.github.io/RoboFM/** (add `#zh` for Chinese)
 
 ## View it
 
@@ -29,4 +29,4 @@ The button at the top right switches the language. To share one version directly
 
 ## Before launch
 
-Fill in the authors and links, remove the `noindex` line, and set `og:image` to a full https address.
+Fill in the links, remove the `noindex` line, and set `og:image` to a full https address.

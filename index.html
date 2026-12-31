@@ -100,7 +100,11 @@ th+th,td{text-align:right}tbody th{font-weight:400}
 h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-height:1}
 .sub{font-size:clamp(23px,2.9vw,32px);line-height:1.25;margin:20px auto 24px;max-width:26em;color:var(--soft);text-wrap:balance}
 .sub b{font-weight:600;color:var(--ink)}
-.by{margin-bottom:22px}
+.by{margin:0 auto 8px;max-width:40em;text-wrap:balance}
+.by sup,.aff sup{font-size:.68em;line-height:0;margin-left:1px}
+.aff{margin:0 auto 2px;font-size:16px;line-height:1.5;color:var(--soft)}
+.aff .keep{margin:0 9px}
+.aff.last{margin-bottom:22px}
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:0;padding:0;list-style:none}
 .links a,.links span{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 17px;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--soft)}
 .links a{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -123,8 +127,9 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 <header class="top">
   <h1>RoboFM</h1>
   <p class="sub">An open-weight agentic model that learns <span class="keep">robot-use</span> capabilities from action demonstrations</p>
-  <!-- AUTHORS: replace with names and affiliations when the paper is no longer anonymous -->
-  <p class="by">Anonymous authors</p>
+  <p class="by"><span class="keep">Changxing Liu<sup>1,*</sup></span>, <span class="keep">Zibo Zhou<sup>1,*</sup></span>, <span class="keep">Zixing Lei<sup>1,*</sup></span>, <span class="keep">Rui Ye<sup>1</sup></span>, <span class="keep">Zuxuan Wu<sup>2</sup></span>, <span class="keep">Siheng Chen<sup>1</sup></span>, <span class="keep">Yue Hu<sup>3,†</sup></span></p>
+  <p class="aff"><span class="keep"><sup>1</sup>Shanghai Jiao Tong University</span> <span class="keep"><sup>2</sup>Fudan University</span> <span class="keep"><sup>3</sup>University of Michigan, Ann Arbor</span></p>
+  <p class="aff last"><span class="keep"><sup>*</sup>Equal contribution</span> <span class="keep"><sup>†</sup>Project lead</span></p>
   <!-- LINKS: to switch one on, change <span>Paper <small>soon</small></span> to <a href="...">Paper</a> -->
   <ul class="links">
     <li><a href="#robot">Watch it reason, step by step</a></li>
@@ -510,19 +515,21 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 <p>Demonstrations also set a ceiling. We plan to use RoboFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.</p>
 
 <h2 id="cite">Citation</h2>
-<!-- CITATION: update author, year and venue at release -->
 <pre id="bib">@misc{robofm2026,
-  title  = {RoboFM: An Open-Weight Model that Learns
-            Robot-Use Capabilities from Action
+  title  = {RoboFM: An Open-Weight Agentic Model that
+            Learns Robot-Use Capabilities from Action
             Demonstrations},
-  author = {Anonymous},
-  year   = {2026}
+  author = {Liu, Changxing and Zhou, Zibo and
+            Lei, Zixing and Ye, Rui and Wu, Zuxuan and
+            Chen, Siheng and Hu, Yue},
+  year   = {2026},
+  note   = {Technical report}
 }</pre>
 <p><button id="copy">Copy BibTeX</button></p>
 </main>
 <footer>RoboFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.</footer>
 
-<script src="assets/traces.js?v=1231e"></script>
+<script src="assets/traces.js?v=1231f"></script>
 <script>
 {
 // ---------- All reported numbers live here ----------
@@ -658,7 +665,7 @@ $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writ
   catch{getSelection().selectAllChildren($('bib'));b.textContent='Selected, press Ctrl or ⌘ + C'}setTimeout(()=>b.textContent='Copy BibTeX',2500)};
 }
 </script>
-<script src="assets/zh.js?v=1231e"></script>
-<script src="assets/lang.js?v=1231e"></script>
+<script src="assets/zh.js?v=1231f"></script>
+<script src="assets/lang.js?v=1231f"></script>
 </body>
 </html>
