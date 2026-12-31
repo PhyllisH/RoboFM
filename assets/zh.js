@@ -21,8 +21,8 @@ window.ZH = {
     "引用",
   "Contents":
     "目录",
-  "A <b>3B-active</b> robot model that reasons through unseen tasks, with closed-loop failure recovery.":
-    "<b>3B</b> 激活 RoboRFM 用 3.84 小时演示合成训练轨迹，<span class=\"keep\">RoboDojo 超过 GPT-6 Astra，</span><span class=\"keep\">LIBERO 成功率暴涨 23 个百分点</span>",
+  "An open-weight model that learns <span class=\"keep\">robot-use</span> capabilities from action demonstrations":
+    "从动作演示中学会操作机器人的开放权重模型",
   "of demonstrations used, from about 30,000 hours available":
     "用到的演示时长，现有演示约 3 万小时",
   "active parameters per token, on the Pareto frontier of open-weight robot-use agents (RUAs)":
