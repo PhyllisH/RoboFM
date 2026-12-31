@@ -136,7 +136,7 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 </header>
 
 <figure class="film">
-  <div><video id="film" src="assets/video/overview.mp4" poster="assets/img/hero.jpg" muted playsinline preload="none" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
+  <div><video id="film" src="assets/video/overview.mp4?v=1231" poster="assets/img/hero.jpg" muted playsinline preload="none" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
   <button id="watch"><span>Watch film</span><small>1:41</small></button></div>
   <div class="chap" id="chap" role="group" aria-label="Film chapters"></div>
 </figure>
@@ -522,7 +522,7 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 </main>
 <footer>RoboRFM is fine-tuned from Qwen4-35A3. Robot videos are sped up as marked.</footer>
 
-<script src="assets/traces.js"></script>
+<script src="assets/traces.js?v=1231"></script>
 <script>
 {
 // ---------- All reported numbers live here ----------
@@ -658,7 +658,7 @@ $('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writ
   catch{getSelection().selectAllChildren($('bib'));b.textContent='Selected, press Ctrl or ⌘ + C'}setTimeout(()=>b.textContent='Copy BibTeX',2500)};
 }
 </script>
-<script src="assets/zh.js"></script>
-<script src="assets/lang.js"></script>
+<script src="assets/zh.js?v=1231"></script>
+<script src="assets/lang.js?v=1231"></script>
 </body>
 </html>

@@ -22,6 +22,7 @@ Opening `index.html` directly also works for reading. Python's `http.server` can
 The button at the top right switches the language. To share one version directly, add `#zh` or `#en` to the end of the link.
 
 - English lives in `index.html`. `assets/zh.js` maps each English text to its Chinese, and holds the Chinese reasoning captions.
+- After changing a script or the film, raise the `?v=` number next to its name in `index.html`, so returning visitors get the new file.
 - If you change an English sentence, change its line in `assets/zh.js` too. Until you do, that sentence shows in English on the Chinese page.
 - The Chinese font files contain only the characters used today. A new character still shows, in the reader's own font.
 - The overview film and the captions inside the robot videos are in English.
