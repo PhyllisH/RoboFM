@@ -33,8 +33,8 @@ window.ZH = {
     "第一",
   "Open-weight RUA in OOD":
     "OOD 测试中的开放权重 RUA",
-  "outperforming PEAR, Fast-RUA and OpenETA":
-    "超过 PEAR、Fast-RUA 和 OpenETA",
+  "outperforming PEAR and OpenETA":
+    "超过 PEAR 和 OpenETA",
   "We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.":
     "我们推出 <strong>RoboRFM</strong>，一个开放权重的机器人基础模型，通过观察、推理和调用工具来操作机器人。这些能力来自现有的动作演示：<strong>RoboRFM-A2T</strong>（Action-to-Trajectory）找出演示中的关键决策，重建背后的工具调用，再为每一次调用写出推理。",
   "With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboRFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.":
