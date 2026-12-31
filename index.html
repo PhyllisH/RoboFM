@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RoboRFM project page</title>
 <meta name="claude:search" content="Project page for RoboRFM, an open-weight robot foundation model. Watch five real-robot videos step by step with the model's reasoning, read how action demonstrations become reasoning trajectories, and compare benchmark results in charts. Warm white research-blog layout with serif type. Reads in English or Chinese, with a switch at the top right.">
-<meta name="description" content="RoboRFM is an open-weight robot foundation model trained by turning action demonstrations into agentic trajectories with reasoning.">
+<meta name="description" content="RoboRFM is an open-weight model that learns robot-use capabilities from action demonstrations.">
 <!-- Draft: remove this line when the page is ready for search engines -->
 <meta name="robots" content="noindex">
-<meta property="og:title" content="RoboRFM: robot demonstrations, turned back into reasoning">
+<meta property="og:title" content="RoboRFM: learning to use robots from action demonstrations">
 <meta property="og:description" content="An open-weight robot foundation model that observes, reasons and acts.">
 <!-- Use the full https:// address here once the site has one -->
 <meta property="og:image" content="assets/img/social.jpg">
@@ -27,19 +27,26 @@ body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Newsreader,Geo
 #page>*,footer{width:min(720px,100% - 40px);margin-inline:auto}
 #page>.wide{width:min(1120px,100% - 40px)}
 h1,h2,h3{font-weight:400;line-height:1.15;text-wrap:balance;margin:0}
-h2{font-size:42px;font-weight:500;margin-top:96px;margin-bottom:22px;padding-top:30px;border-top:1px solid var(--line);letter-spacing:-.015em}
+h2{font-size:36px;font-weight:500;margin-top:96px;margin-bottom:22px;padding-top:30px;border-top:1px solid var(--line);letter-spacing:-.015em}
 h3{font-size:25px;margin-top:52px;margin-bottom:12px}
 h2+h3{margin-top:0}
+h2:has(i){display:flex;gap:16px;align-items:baseline}
+h2 i{flex:none;font-style:normal;color:var(--blue)}
+.each{font-size:20px;font-weight:600;line-height:1.3;margin:36px 0 8px}
+.each~.each{margin-top:44px}
 p{margin:0 0 20px;text-wrap:pretty}
 a{color:var(--blue);text-underline-offset:3px}
 figure{margin:36px auto}
+.central{margin-block:32px 0;padding:24px clamp(20px,4vw,32px) 28px;background:#e4ecf6;border-radius:10px;color:var(--soft)}
+.central strong{display:block;margin-top:6px;font-size:clamp(23px,3.4vw,28px);font-weight:500;line-height:1.3;color:var(--ink);text-wrap:balance}
+html:lang(zh-CN) .central strong{line-height:1.45}
 figcaption,.note{font-size:15px;line-height:1.5;color:var(--soft);margin-top:12px}
 figcaption{max-width:720px}
 video,img{display:block;max-width:100%}
 button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 code{font:.82em/1.5 var(--mono)}
-@media(max-width:600px){body{font-size:17px}h2{font-size:34px;margin-top:72px;padding-top:24px}h3{font-size:23px}}
+@media(max-width:600px){body{font-size:17px}h2{font-size:29px;margin-top:72px;padding-top:24px}h3{font-size:23px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 /* Chinese version: the Chinese font holds only Chinese characters and punctuation, so letters and digits stay in Newsreader */
 #lang{position:fixed;z-index:9;top:14px;right:max(14px,env(safe-area-inset-right));min-width:78px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fbfaf7f2;color:var(--ink);font:16px/1 Newsreader,"Noto Serif SC","Songti SC",serif}
@@ -51,25 +58,40 @@ html:lang(zh-CN) :is(h3,h4){line-height:1.35}
 html:lang(zh-CN) .duo text{font-family:var(--zh)}
 @media(max-width:960px){#lang{position:absolute}}
 .keep{display:inline-block}
+:is(h2,h3) mark{background:none;color:var(--blue);font-weight:600}
 html:lang(zh-CN) :is(p,figcaption){text-wrap:wrap}
+/* Contents list, shown where there is room beside the text */
+#toc{display:none}
+@media(min-width:1420px){#toc{display:block;position:fixed;left:26px;top:50%;transform:translateY(-50%);font-size:15.5px;line-height:1.3}
+#toc a{display:block;padding:7px 0 7px 12px;border-left:2px solid var(--line);color:var(--soft);text-decoration:none}
+#toc a:hover{color:var(--ink)}#toc a[aria-current]{color:var(--ink);border-color:var(--blue);font-weight:600}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-block:0 40px;padding:22px 0;border-block:1px solid var(--line)}
+.facts dt{white-space:nowrap;font-size:34px;font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.facts dt small{display:block;margin-top:6px;white-space:normal;font-size:17px;font-weight:600;line-height:1.25;letter-spacing:0}
+.facts dd{margin:6px 0 0;font-size:16px;line-height:1.35;color:var(--soft)}
+@media(max-width:700px){.facts{grid-template-columns:1fr 1fr;gap:22px 20px}.facts dt{font-size:30px}}
+table{width:100%;border-collapse:collapse;font-size:17px;line-height:1.35;font-variant-numeric:tabular-nums}
+th{font-weight:600;text-align:left}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}
+thead th{color:var(--soft);font-weight:400;font-size:15.5px;vertical-align:bottom}
+th+th,td{text-align:right}tbody th{font-weight:400}
+@media(max-width:600px){.mix table{font-size:15px}.mix thead th{font-size:13.5px}.mix :is(th,td){padding-right:6px}}
+.hit>*{font-weight:600!important;color:var(--blue)}
+.both :is(th,td){padding:12px 10px;border-bottom:3px solid var(--bg)}
+.both :is(th:first-child){padding-left:0}
+.both :is(th+th,td){text-align:center}
+.both td+td{border-left:3px solid var(--bg)}
+.both .ok{background:#c9daf4;color:#164f96;font-weight:600}
+.both .bad{background:#f5d9cd;color:#8f3819}
+.both.mix tr :last-child{text-align:center}
+.mix sub{margin-left:4px;font-size:12.5px;font-weight:400;line-height:0;white-space:nowrap}
+@media(max-width:600px){.mix sub{display:block;margin:2px 0 0;line-height:1.2;vertical-align:baseline}}
+.both td:last-child{text-align:left;white-space:nowrap}.both thead th:last-child{text-align:left}
+@media(max-width:600px){.both table{font-size:16px}.both.mix table{font-size:15px}.both :is(th,td){padding-inline:6px}}
 </style>
 </head>
 <body>
 <button id="lang" lang="zh-CN" aria-label="切换到中文">中文</button>
-<style>
-.small{background:#e4ecf6;padding:16px clamp(16px,2.6vw,20px);margin-block:44px 20px;border-radius:10px}
-.small h3{display:flex;align-items:center;gap:clamp(12px,2vw,16px);margin:0 0 12px;font-size:clamp(19px,2.4vw,22px)}
-.small strong{flex:none;font-size:clamp(48px,7vw,56px);font-weight:500;line-height:.8;letter-spacing:-.045em;color:var(--blue)}
-.use{display:grid;grid-template-columns:200px 1fr;gap:6px 18px;align-items:center;font-size:15px;line-height:1.25}
-.use b{display:block;font-weight:600}
-.use span{color:var(--soft)}
-.small p{margin:8px 0 0;font-size:14.5px;line-height:1.4;color:var(--soft)}
-@media(max-width:600px){.use{grid-template-columns:1fr;gap:6px}.use .dots+div{margin-top:8px}}
-.dots{display:grid;grid-template-columns:repeat(35,1fr);gap:clamp(2px,.3vw,3px)}
-.dots i{aspect-ratio:1;border-radius:2px;border:1px solid #a3b6d0}
-.dots .on{background:var(--on);border-color:var(--on)}
-</style>
-      
+<nav id="toc" aria-label="Contents"><a href="#motivation">Motivation</a><a href="#method">Method</a><a href="#results">Results</a><a href="#generalization">Generalization</a><a href="#robot">Real world</a><a href="#findings">Findings</a><a href="#next">What’s next</a><a href="#cite">Citation</a></nav>
 <main id="page">
 
 <style>
@@ -114,13 +136,19 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 </header>
 
 <figure class="film">
-  <div><video id="film" src="assets/video/overview.mp4" poster="assets/img/hero.jpg" muted playsinline preload="metadata" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
+  <div><video id="film" src="assets/video/overview.mp4" poster="assets/img/hero.jpg" muted playsinline preload="none" aria-label="Overview film: the goal, why training data is scarce, how A2T turns 30,000 hours of demonstrations into reasoning trajectories, the results and the potential"></video>
   <button id="watch"><span>Watch film</span><small>1:41</small></button></div>
   <div class="chap" id="chap" role="group" aria-label="Film chapters"></div>
 </figure>
-<p>We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that looks, reasons, acts through tool calls, and checks its own work. It activates only 3B of its 35B parameters. Given a request it was never trained on, it works out what the request leaves unsaid, notices when a grasp or a wipe has failed, and tries again.</p>
-<p>RoboRFM learns from demonstrations that already exist. Most robot datasets record how the arm moved, and rarely why. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) reconstructs those missing decisions, turning recorded actions into agentic trajectories with reasoning. We applied it to 3.85 hours of demonstrations and mixed the result with agent rollouts and auxiliary data.</p>
-<p>RoboRFM beats its base model, Qwen4-35A3, on LIBERO, RoboTwin, RoboDojo and RoboCasa. In RoboCasa kitchens it never saw in training, success on non-mobile tasks rises from <strong>30.8%</strong> to <strong>44.2%</strong>. On RoboDojo it reaches <strong>23.8%</strong>, against GPT-6 Astra’s published 20.4%.</p>
+<dl class="facts">
+  <div><dt>3.84 h</dt><dd>of demonstrations used, from about 30,000 hours available</dd></div>
+  <div><dt>3B</dt><dd>active parameters per token, on the Pareto frontier of open-weight robot-use agents (RUAs)</dd></div>
+  <div><dt>#1 <small>Open-weight RUA in OOD</small></dt><dd>outperforming PEAR, Fast-RUA and OpenETA</dd></div>
+  <div><dt>23.8%</dt><dd>on RoboDojo, outperforming GPT-6 Astra (22.5%)</dd></div>
+</dl>
+<p>We introduce <strong>RoboRFM</strong>, an open-weight robot foundation model that controls a robot by looking, reasoning and calling tools. It learns this from action demonstrations that already exist. <strong>RoboRFM-A2T</strong> (Action-to-Trajectory) finds the key decisions in a demonstration, reconstructs the tool calls behind them, and writes the reasoning for each one.</p>
+<p>With 3.84 hours of demonstrations, plus agent rollouts and auxiliary data, RoboRFM improves on its base model, Qwen4-35A3, on all four simulated benchmarks. Averaged over five settings it succeeds <strong>39.2%</strong> of the time, up from 25.5%, and ahead of the strongest 27B agent at 36.2%.</p>
+<p>It also reasons through unseen tasks. RoboRFM transfers zero-shot to RoboCasa kitchens it never saw. On a real robot, the same checkpoint completes five tasks, noticing its own failures and trying again.</p>
 
 <style>
 .view{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:28px}
@@ -161,70 +189,118 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 @media(max-width:600px){.view{padding:10px}.ask{font-size:19px}}
 </style>
 <h2 id="motivation">Motivation</h2>
-<h3>Plenty of demonstrations, very little reasoning</h3>
+<h3>Today’s two ways to train it are both expensive</h3>
 <p>Ask a robot to turn “AGI” into “AI” on a whiteboard. It has to see that only the G must go, find something to erase it with, and notice when a wipe has left the letter intact. The task takes a loop of looking, reasoning, acting and checking.</p>
-<p>Training a model to work this way takes examples of the whole loop, and those are scarce. Demonstrations are not: we estimate that roughly 30,000 hours already exist. But they hold only images and motion, without the questions, measurements and decisions in between.</p>
-<p>So we asked: <strong>can we reconstruct the missing reasoning from demonstrations that already exist?</strong></p>
+<style>
+.gap{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-block:32px}
+.gap .pn{grid-template-columns:1fr;gap:10px;padding:20px 18px 22px}
+.gap .pn h4{font-size:30px;line-height:1.15;letter-spacing:-.015em;text-wrap:balance}
+.gap .big{font-size:22px;font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.gap .say{font-size:16px;line-height:1.4;color:var(--soft)}
+.gap .all{grid-column:1/-1}
+@media(max-width:600px){.gap{grid-template-columns:1fr}}
+</style>
+<figure class="gap">
+  <div class="pn"><h4><span>Reinforcement learning is costly</span></h4><p class="big">About 50,000 GPU-hours</p><p class="say">for one early run of the 27B PEAR model</p></div>
+  <div class="pn"><h4><span>Agent rollouts are expensive</span></h4><p class="big">Live interaction, every time</p><p class="say">An agent has to work through a task in an environment to produce each trajectory</p></div>
+  <div class="pn all"><h4 class="bl"><span>30,000 hours of demonstrations are available</span></h4><p class="big">Already recorded</p><p class="say">They hold only images and motion; the thinking in between was never recorded</p></div>
+</figure>
+<p class="central">So we asked: <strong>How can we enable foundation models to learn robot-use capabilities from existing action demonstrations at scale?</strong></p>
 
 
 <style>
-.a2t .told{font-size:22px;line-height:1.35;margin:0 0 22px}
-.a2t ol,.a2t ul{list-style:none;margin:0;padding:0}
-.a2t>ol{counter-reset:n;border-bottom:1px solid var(--line)}
-.a2t>ol>li{counter-increment:n;border-top:1px solid var(--line);padding:14px 0 20px;display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:baseline}
-.a2t>ol>li>:nth-child(n+3){grid-column:1/-1}
-.a2t h4{font-size:16px;font-weight:600;line-height:1.4;margin:0}
-.a2t h4::before{content:counter(n);display:inline-block;width:24px;color:var(--blue)}
-.a2t>ol>li>p{margin:0;font-size:14px;line-height:1.4;color:var(--soft)}
-.a2t img{width:100%;height:auto;border-radius:5px}
-.strip{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-top:14px!important}
-.strip li:not(.pick) img{opacity:.55}
-.strip .pick img{outline:3px solid var(--blue);outline-offset:1px}
-.strip span{display:block;font-size:14px;line-height:1.2;margin-top:8px;text-align:center}
-.ground{display:grid;grid-template-columns:270px 1fr;gap:24px;align-items:center;margin-top:14px}
-.ground dl{display:grid;grid-template-columns:auto 1fr;gap:5px 18px;margin:0;font-size:17px;line-height:1.35}
-.ground dt{color:var(--soft)}.ground dd{margin:0}
-.chain{display:grid;grid-template-columns:353fr 110fr 110fr 110fr;gap:12px;margin-top:10px}
-.pairs{display:grid;grid-template-columns:42% 1fr}
-.chain p{margin:6px 0 0;font-size:14px;line-height:1.35}
-.chain code{display:block;font-size:12px;color:var(--blue)}
-.chain>div:not(.two) img{aspect-ratio:11/7;object-fit:cover}
-.poses{aspect-ratio:11/7;display:grid;align-content:center;background:var(--panel);border-radius:5px;padding:0 0 0 10px!important;font-size:14px;line-height:1.4;color:var(--soft)}
-.poses li::before{content:"✓";margin-right:6px}
-.poses .ok{color:var(--blue);font-weight:600}
-.a2t blockquote{margin:14px 0 0;padding:16px 20px;background:#e4ecf6;border-radius:6px;font-size:19px;line-height:1.45}
-@media(max-width:740px){.chain{grid-template-columns:repeat(3,1fr);gap:14px 10px}.chain .two{grid-column:1/-1}.pairs{gap:0 10px}}
-.casa .run{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#page>.a2t{width:min(960px,100% - 40px);display:grid;grid-template-columns:repeat(40,1fr);gap:10px 0;margin-block:28px}
+.pn{background:var(--panel);border-radius:12px;padding:12px 14px 14px;display:grid;grid-template-columns:auto 1fr;align-content:start;gap:10px 12px}
+.pn>:nth-child(n+3){grid-column:1/-1}.p5>.flow{grid-column:1/-1}
+.p1{grid-column:span 19}.p2{grid-column:span 21}.p1,.p4{margin-right:10px}.p3{grid-column:1/-1}.p4{grid-column:span 21}.p5{grid-column:span 19}
+.a2t>figcaption{grid-column:1/-1;justify-self:center;margin-top:2px}
+.pn h4{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;line-height:1.2;margin:0}
+.pn h4 i{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#d5e2f5;color:var(--blue);font-style:normal;font-size:14px}
+.pn p{margin:0}
+.pn .io{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:2px 8px;font-size:15px;line-height:1.3;color:var(--soft)}
+.ar{flex:none;width:24px;height:11px}.ar path,.jo path,.re path,.dn path{fill:none;stroke:#a19c91;stroke-width:1.6;vector-effect:non-scaling-stroke}
+.sig{display:grid;grid-template-columns:auto 1fr;gap:10px 12px;align-items:center;font-size:14.5px;line-height:1.2}
+.sig>span{color:var(--soft)}
+.fr{display:grid;grid-template-columns:repeat(8,1fr);column-gap:6px;margin-inline:-3px}
+.fr img{width:100%;height:auto;border-radius:4px}.fr .pick{outline:2.5px solid var(--blue)}
+.cv{position:relative;height:38px;background:linear-gradient(90deg,#e7e4dc 31.25%,#0000 0 56.25%,#e7e4dc 0 81.25%,#0000 0)}
+.cv+span+.cv{margin-top:-10px}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}.cv path{fill:none;stroke-width:2.2;vector-effect:non-scaling-stroke}
+.cut{position:absolute;top:-10px;bottom:0;width:2px;margin-left:-1px;background:var(--blue)}
+.cv em{position:absolute;font-style:normal;font-size:14.5px;color:var(--soft)}
+.at{position:relative;height:32px}.at b{position:absolute;top:11px;transform:translateX(-50%);font-weight:600;white-space:nowrap}
+.at b::before{content:"";position:absolute;left:50%;top:-16px;width:9px;height:9px;margin-left:-4.5px;background:var(--blue);transform:rotate(45deg)}
+.flow{display:flex;align-items:center;gap:6px;font-size:14.5px;line-height:1.3}
+.flow b,.re b{font-weight:600}
+.jo{flex:none;width:18px;align-self:stretch;height:auto}
+.vlm{flex:none;padding:6px 8px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
+.bx{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:5px 10px;margin:0}
+.vw{flex:0 0 106px;display:grid;gap:8px}.vw div{position:relative}.vw img{width:100%;height:auto;border-radius:6px}
+.vw b{position:absolute;left:5px;top:5px;padding:1px 6px;border-radius:4px;background:var(--bg);font-size:13px}
+.p2 dl{flex:1;padding:2px 10px;font-size:14.5px}.p2 dl div{display:grid;grid-template-columns:auto 1fr;gap:8px;padding:3px 0}.p2 dl div+div{border-top:1px solid var(--line)}
+.p2 dt{width:80px;font-weight:600}.p2 dd{margin:0}
+.lg span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px;background:#c9daf4}.lg .r::before{background:#d5d1c7}.pn .lg{gap:4px 18px}
+.a2t .ch{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);text-align:center;font-size:14.5px;line-height:1.3}
+.ch b{display:block;padding:6px;margin-right:-9px;font-size:15px;font-weight:600;background:#c9daf4;clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%,15px 50%)}
+.ch li:first-child b{clip-path:polygon(0 0,calc(100% - 15px) 0,100% 50%,calc(100% - 15px) 100%,0 100%)}
+.ch li:last-child b{margin-right:0;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,15px 50%)}
+.ch .r b{background:#d5d1c7}.ch span{display:block;margin-top:5px;color:var(--soft)}
+.re{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;position:relative;margin:-4px 10% 0;font-size:14.5px;line-height:1.35;text-align:center}
+.re svg{width:100%;height:22px}.re::before{content:"";position:absolute;left:-3.5px;top:calc(50% - 11px);width:8px;height:8px;border:solid #a19c91;border-width:1.6px 0 0 1.6px;transform:rotate(45deg)}
+.ev{flex:1;display:grid;gap:6px}.ev span{display:block;color:var(--soft)}
+.no{border-style:dashed;border-color:#a19c91;background:none;color:var(--soft)}
+.ra{flex:1.3;display:grid;gap:3px;padding-block:7px}.bl{color:var(--blue)}.ra .bl{font-size:15px}
+.pn .ord{display:flex;align-items:center;gap:5px;margin-top:3px;padding-top:6px;border-top:1px solid var(--line)}.ord span{color:var(--soft)}.ord .ar{width:17px}
+.rw{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 10px;padding-block:6px}
+.sft{flex:none;display:grid;justify-items:center;gap:3px}.sft span{display:flex;align-items:center;gap:7px;color:var(--soft)}.dn{width:12px;height:34px}.sft .bl{font-size:17px}
+@media(min-width:1081px){.pn .io{font-size:13.5px;gap:2px 6px}.p2 dl{font-size:14px}.p2 dt{width:80px}.p1 .io{gap:4px;flex-wrap:nowrap;white-space:nowrap;font-size:13px}.p1 .io .ar{width:16px}.vw b{font-size:12px;left:4px;top:4px;padding:0 5px}.p4 .bx{font-size:14px;padding-inline:9px}.p4 .ev{flex:0 0 auto;font-size:13.5px}.p4 .ev .bx{font-size:13.5px;padding-inline:8px}.p4 .flow{gap:4px}.p4 .ra{padding-inline:8px}.p4 .ra{flex:1}.p4 .ar{width:18px}.p4 .ord .ar{width:13px}.rw{font-size:14px;padding-inline:9px}.p5 .rw{flex-wrap:nowrap}.p5 .rw>*{white-space:nowrap}}
+@media(max-width:1080px){#page>.a2t{grid-template-columns:1fr}.a2t>.pn{grid-column:1;margin-right:0}}
+@media(max-width:600px){.pn{padding:14px 12px 16px;grid-template-columns:1fr;gap:10px}.pn .io{justify-content:flex-start}
+.sig{grid-template-columns:1fr;gap:5px}.fr{column-gap:3px;margin-inline:-1.5px}.fr img{aspect-ratio:3/4;object-fit:cover}.cv+span+.cv{margin-top:0}.cv{margin-bottom:4px}.cut{top:0}.at{margin-top:6px}.at b::before{top:-14px}.sig>span:last-of-type{display:none}
+.flow{flex-direction:column;align-items:stretch}.flow .jo{display:none}.vlm{align-self:center}.flow>.ar{align-self:center;transform:rotate(90deg);margin-block:4px}.vw{flex-basis:auto;grid-template-columns:1fr 1fr;gap:8px}
+.a2t .ch{grid-template-columns:1fr;gap:6px;text-align:left}.ch li{display:grid;grid-template-columns:104px 1fr;align-items:center;gap:12px}.a2t .ch li b{clip-path:none;margin:0;border-radius:5px;font-size:16px;padding:7px 10px}.ch span{margin:0}
+.re{grid-template-columns:1fr;margin:4px 0 0;text-align:left}.re svg,.re::before{display:none}
+.sft{grid-template-columns:auto auto auto;align-items:center;justify-content:center;gap:10px}.dn{transform:rotate(-90deg);height:34px}.sft span{flex-direction:column-reverse;gap:0}.sft .dn{margin-block:-10px}}
+/* Method figure: demonstration, five stages, agentic trajectory */
+#page>.a2s{width:min(960px,100% - 40px);display:grid;grid-template-columns:minmax(0,1.05fr) 24px minmax(0,.95fr) 24px minmax(0,1.3fr);gap:14px 8px;margin-block:28px}
+.a2s>.ar{align-self:center}.a2s>figcaption{grid-column:1/-1;justify-self:center;margin-top:0}
+.a2s .pn{grid-template-columns:1fr;grid-template-rows:auto;gap:12px;padding:16px 14px}
+.a2s .pn h4{font-size:18px}.a2s .mid{background:#e4ecf6;grid-template-rows:auto 1fr;align-content:stretch}.a2s .mid h4{color:var(--blue)}
+.a2s .fr{grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.a2s .tr p{font-size:14.5px;line-height:1.3;color:var(--soft)}.a2s .cv{background:none;border-bottom:1px solid var(--line);margin:0}
+.a2s :is(ol,ul){list-style:none;margin:0;padding:0;font-size:16px;line-height:1.25}
+.a2s ol{display:grid;grid-template-rows:repeat(5,1fr)}
+.a2s ol li{position:relative;display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:center;min-height:52px}
+.a2s ol i{position:relative;z-index:1}
+.a2s ol li+li::before{content:"";position:absolute;left:12px;top:-50%;height:100%;border-left:2px solid #b7cbe8}
+.a2s ol i{position:relative;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-size:14.5px;font-weight:600}
+.a2s ul{display:grid;gap:8px}
+.a2s ul li{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:9px 11px}
+.a2s ul b{display:flex;align-items:center;gap:7px;margin-top:5px;font-size:14.5px;font-weight:600}
+.a2s ul b::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+@media(max-width:700px){#page>.a2s{grid-template-columns:1fr}.a2s>.ar{justify-self:center;transform:rotate(90deg);margin-block:2px}.a2s .fr{grid-template-columns:repeat(4,1fr)}.a2s ol li{min-height:42px}}
+.casa .run{display:grid;grid-template-columns:1fr 250px;gap:28px;align-items:center}
 .casa video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:6px;background:var(--panel)}
-.casa .run p{margin:10px 0 0;font-size:17px;line-height:1.45}
-.casa .run b{display:block;font-weight:600}
-@media(max-width:480px){.casa .run{gap:12px}.casa .run p{font-size:16px}}
-@media(max-width:600px){.a2t>ol>li{display:block}.a2t>ol>li>p{margin-left:24px}.strip{grid-template-columns:repeat(4,1fr);gap:10px 6px}.ground{grid-template-columns:1fr;gap:14px}.a2t .told{font-size:20px}}
+@media(max-width:600px){.casa .run{grid-template-columns:1fr;gap:18px}}
+.one .b{grid-template-columns:104px 1fr 46px;min-height:32px;font-size:17px}
+.one .us u{height:18px}
 </style>
-<h2 id="method">Method</h2>
+<h2 id="method"><i>01</i><span>Bringing 30,000 hours of demonstrations back to life</span></h2>
 <h3>From actions to agentic trajectories with reasoning</h3>
-<p>A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.</p>
-<p>RoboRFM-A2T starts from where the arm ended up and works backwards. It finds the key decisions, reconstructs the tool calls an agent would have needed, and writes the reasoning that connects each observation to the next call.</p>
-<figure class="a2t">
-  <p class="told">“Pick up the two T-shaped blocks, swap their positions, and place them back with the correct orientations.”</p>
-  <ol>
-    <li><h4>Key frame extraction</h4><p>Pick the moments where a decision was made.</p>
-      <ul class="strip" aria-label="Eight frames from the demonstration, two selected as key frames"><li><img src="assets/img/a2t-step-1.jpg" width="320" height="220" alt=""></li><li><img src="assets/img/a2t-step-2.jpg" width="320" height="220" alt=""></li><li><img src="assets/img/a2t-step-3.jpg" width="320" height="220" alt=""></li><li><img src="assets/img/a2t-step-4.jpg" width="320" height="220" alt=""></li><li><img src="assets/img/a2t-step-5.jpg" width="320" height="220" alt=""></li><li class="pick"><img src="assets/img/a2t-step-6.jpg" width="320" height="220" alt=""><span>Blue T held</span></li><li class="pick"><img src="assets/img/a2t-step-7.jpg" width="320" height="220" alt=""><span>Blue T released</span></li><li><img src="assets/img/a2t-step-8.jpg" width="320" height="220" alt=""></li></ul></li>
-    <li><h4>Semantic grounding</h4><p>Work out what the motion was for, and what was still unknown.</p>
-      <div class="ground"><img src="assets/img/a2t-step-ground.jpg" width="640" height="322" alt="The gripper holds the blue T above the table. The tip of the red T is circled.">
-      <dl><dt>Subtask</dt><dd>Complete the swap</dd><dt>Vision</dt><dd>Red T on the table</dd><dt>Motion</dt><dd>Lower the blue T</dd><dt>Local intent</dt><dd><strong>Place the blue T where the red T was</strong></dd><dt>Uncertainty</dt><dd>Where should the blue T land?</dd></dl></div></li>
-    <li><h4>Tool chain reconstruction</h4><p>Add the calls an agent would need, using the red tip as a reference.</p>
-      <div class="chain">
-        <div class="two"><img src="assets/img/a2t-step-measure.png" width="1400" height="278" alt="A crop around the red T, then its left tip matched in the head and wrist views to give one 3D point."><div class="pairs"><p><code>crop_camera</code>3× crop</p><p><code>triangulate_batch</code>(0.256, −0.032, 0.010) m</p></div></div>
-        <div><ul class="poses"><li>Low</li><li class="ok">Low + turn</li><li>High</li></ul><p><code>check_tcp_pose_<wbr>reachable</code>All 3 reachable</p></div>
-        <div><img src="assets/img/a2t-step-place.jpg" width="640" height="400" alt="The right arm releases the blue T beside the red T."><p><code>act_batch × 2</code>Place and release</p></div>
-        <div><img src="assets/img/a2t-step-check.jpg" width="640" height="400" alt="Right wrist view of the blue T lying on the table."><p><code>observation_<wbr>batch</code>Check the result</p></div>
-      </div></li>
-    <li><h4>Reasoning synthesis</h4><p>Write the thought before each call, from the task, views and earlier results only.</p>
-      <blockquote>The red T has moved. I’ll match its <strong>left tip</strong> in the head and wrist views. … I’ll <strong>turn and lower</strong> the blue T. I’ll <strong>open the jaws</strong> …</blockquote></li>
-    <li><h4>Data curation and mixing</h4><p>Verify, mix and balance tokens, then fine-tune Qwen4-35A3 into <strong>RoboRFM</strong>.</p></li>
-  </ol>
-  <figcaption>RoboRFM-A2T on one simulated demonstration. The recording holds only images and motion. The pipeline rebuilds the question, the measurements and the reasoning behind placing the blue T.</figcaption>
+<p><strong>Why can’t demonstrations be used as they are?</strong> A demonstration of swapping two blocks contains camera images and the coordinates the arm reached. What it lacks is how anyone got from the picture to those coordinates. Training a vision-language model on the raw motion gives it an answer with no working.</p>
+<p><strong>How do we do it?</strong> RoboRFM-A2T turns robot action demonstrations into multi-turn agentic trajectories through a five-stage pipeline.</p>
+<figure class="a2s">
+  <div class="pn"><h4><span>Action demonstration</span></h4>
+    <div class="fr" role="img" aria-label="Four frames of a simulated arm swapping two T-shaped blocks"><img src="assets/img/a2t-frame-1.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-3.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-5.jpg" width="260" height="245" alt=""><img src="assets/img/a2t-frame-7.jpg" width="260" height="245" alt=""></div>
+    <div class="tr"><p>Motion</p><div class="cv"><svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path stroke="#8fb0e3" d="M0 50C110 50 150 12 250 12S340 50 430 50S560 16 640 16S740 40 800 40"/><path stroke="#7c7a74" d="M0 12C110 12 150 46 250 46S360 20 440 20S560 38 650 38S750 18 800 18"/></svg></div></div>
+    <div class="tr"><p>Gripper</p><div class="cv"><svg viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path stroke="#1c1b19" d="M0 10H236C254 10 250 50 270 50H632C652 50 648 10 668 10H800"/></svg><em style="left:2%;top:36%">open</em><em style="left:40%;top:22%">closed</em></div></div></div>
+  <svg class="ar" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19 1l5 5-5 5"/></svg>
+  <div class="pn mid"><h4><span>RoboRFM-A2T</span></h4>
+    <ol><li><i>1</i><span>Key frame extraction</span></li><li><i>2</i><span>Semantic grounding</span></li><li><i>3</i><span>Tool chain reconstruction</span></li><li><i>4</i><span>Reasoning synthesis</span></li><li><i>5</i><span>Data curation and mixing</span></li></ol></div>
+  <svg class="ar" viewBox="0 0 26 12" aria-hidden="true"><path d="M1 6h23M19 1l5 5-5 5"/></svg>
+  <div class="pn"><h4><span>Agentic trajectory</span></h4>
+    <ul><li><span>Where is the blue T? Zoom in.</span><b style="--c:var(--crop)">Crop</b></li><li><span>Match it in both views to get its position.</span><b style="--c:var(--geo)">Geometry</b></li><li><span>It is within reach. Grasp it and lift.</span><b style="--c:var(--act)">Act</b></li><li><span>Did the block rise with the gripper?</span><b style="--c:var(--obs)">Observe</b></li></ul></div>
+  <figcaption>RoboRFM-A2T takes a recorded demonstration, here swapping two T-shaped blocks, and returns a multi-turn trajectory in which each tool call comes with its reasoning. Signal curves and example turns are illustrative.</figcaption>
 </figure>
 <p>Knowing how the recording ends makes it tempting to write reasoning that cheats. So for each step the pipeline only sees what was available at that moment: current views, up to four earlier turns, and a summary of progress. The result of the pending call and all later images are withheld. If the gripper closes out of sight, the grasp stays unconfirmed until a later observation settles it.</p>
 
@@ -237,41 +313,119 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 .b+.b{margin-top:2px}
 .b u{display:block;height:13px;border-radius:0 4px 4px 0;background:var(--mute);min-width:1px}
 .us u{background:var(--blue)}.us{font-weight:600}
-.rig+.rig{margin-top:28px}
-.rig h4{font-size:18px;font-weight:600;line-height:1.25;margin:0 0 8px}
-.rig .pair{padding:7px 0}
 .key{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:15.5px;margin-bottom:14px}
 .key i{width:12px;height:12px}
-.vs .b{grid-template-columns:92px 1fr 46px}
-.vs .b span:first-child{white-space:nowrap}
-.astra{margin:24px -12px 16px;padding:26px 28px 24px;border-radius:6px;background:var(--blue);color:#fff}
-.astra h4{margin:0 0 20px;font-size:32px;font-weight:600;line-height:1.15;text-wrap:balance}
-.astra .r{display:grid;grid-template-columns:118px 1fr 112px;gap:14px;align-items:center;min-height:34px;font-size:17px;color:#e4ecf6}
-.astra .r u{display:block;height:12px;border-radius:0 4px 4px 0;background:#9dbce2}
-.astra .r span:last-child{text-align:right}
-.astra .us{min-height:54px;font-weight:600;color:#fff}
-.astra .us u{height:22px;background:#fff}
-.astra .us span:last-child{font-size:38px;line-height:1}
-.astra p{margin:14px 0 0;font-size:15px;line-height:1.45;color:#e4ecf6}
-@media(max-width:600px){.astra{padding:22px 18px 20px}.astra h4{font-size:26px}.astra .r{grid-template-columns:88px 1fr 92px;gap:10px;font-size:16px}.astra .us span:last-child{font-size:31px}}
-.ood small{color:var(--blue);font-weight:600}
-.ood{margin:14px -12px 0;padding:18px 12px 6px;background:#e4ecf6;border-radius:6px}
-.ood h4{margin:0 0 4px;font-size:23px;font-weight:400;line-height:1.2;text-wrap:balance}
-.ood h4 b{font-weight:600;color:var(--blue)}
-.ood p{margin:0 0 6px;font-size:16px;line-height:1.4;color:var(--soft)}
-.ood .pair{border-color:#c8d5e7}
-.ood p+.pair,.ood h4+.pair{border-top:0}
-.ood .pair:last-of-type{border-bottom:0}
+.win{background:#e4ecf6;border-radius:10px;padding:26px 28px 22px;margin-block:0 22px}
+.win>p{margin:16px 0 0;font-size:14.5px;line-height:1.45;color:#4c5665}
+.win .b u{background:#a9b4c4}.win .us u{background:var(--blue)}
+.win .gpt u{background:var(--ink)}
+.win .key{margin-bottom:6px}
+.win figcaption{color:#4c5665;margin-top:16px}
+.gain{display:grid;grid-template-columns:140px 1fr 104px;gap:8px 18px;align-items:center;padding:13px 0;border-top:1px solid #c8d5e7}
+.gain>b{font-weight:600;line-height:1.3}
+.gain .b{grid-template-columns:1fr 40px}
+.gain dl{margin:0;text-align:right}
+.gain dt{font-size:13.5px;line-height:1.25;color:#4c5665}
+.gain dd{margin:0;font-size:25px;font-weight:600;line-height:1.15;color:var(--blue)}
+.win>.key+div{margin-top:0}
+.gain.lead{margin:10px -14px 8px;padding:18px 14px;border:0;border-radius:8px;background:var(--bg)}
+.gain.lead>b{font-size:23px}
+.gain.lead .b{min-height:28px}
+.gain.lead .us u{height:22px}
+.gain.lead dd{font-size:33px}.gain.lead dd+dt{margin-top:8px}
+.gain.lead+.gain{border-top:0}
+.win>.ax{margin:0 0 6px;font-size:15px}
+.front{position:relative;height:420px;margin:0 0 44px 32px;border-bottom:1.5px solid #9fb0c7;font-size:16.5px;line-height:1.2}
+.front>*{position:absolute}
+.front svg{inset:0;width:100%;height:100%;overflow:visible}.front path{fill:none;stroke:#8796ab;stroke-width:3;vector-effect:non-scaling-stroke}.front path.us{stroke:var(--blue);stroke-width:2.5}
+.front hr{left:0;right:0;margin:0;border:0;border-top:1px solid #cbd7e8}
+.front small{left:-32px;font-size:15px;color:#4c5665;transform:translateY(-50%)}
+.front em{top:calc(100% + 9px);font-style:normal;font-size:15px;color:#4c5665;transform:translateX(-50%);white-space:nowrap}
+.front i{width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:#5d6b80;box-shadow:0 0 0 3px #e4ecf6}
+.front .lo{width:11px;height:11px;margin:-5.5px 0 0 -5.5px;background:#8796ab;box-shadow:none}
+.front i.us{width:20px;height:20px;margin:-10px 0 0 -10px;background:var(--blue);box-shadow:0 0 0 3px #fbfaf7,0 0 0 9px #1a5fb438}
+.front span{white-space:nowrap;transform:translateY(-50%);color:#3f4957}.front b{font-weight:600}.front s{text-decoration:none;color:#66728a}
+.front span.us{font-size:25px;font-weight:600;line-height:1.05;color:var(--blue)}
+.front span.pf{color:#4c5665;font-style:italic;transform:translate(-50%,-100%) rotate(-9deg)}
+.front span.up{padding:3px 9px;border-radius:6px;background:var(--bg);font-weight:600;color:var(--blue)}
+.rel{--b:#8796ab}.rel .me{--b:var(--blue)}
+.rel .key i{background:#5d6b80}.rel .key .ood{background:repeating-linear-gradient(135deg,#5d6b80 0 2px,#fbfaf7 2px 4.5px);border:1.5px solid #5d6b80}
+.grp{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:26px;--H:290px;margin-top:22px;font-size:15.5px;line-height:1.2}
+.grp::before{content:"";position:absolute;left:0;right:0;top:calc(var(--H)*.1304);border-top:1.5px dashed #5d6b80}
+.grp>em{position:absolute;right:0;top:calc(var(--H)*.1304 - 24px);font-style:normal;color:#3f4957}
+.g{position:relative}.g p,.g h5{margin:0}
+.g ul{height:var(--H);margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1.5px solid #9fb0c7}
+.g li{position:relative}.g u{position:absolute;inset:auto 2.5px 0;height:var(--h);background:var(--b);border-radius:3px 3px 0 0}
+.g .ood u{background:repeating-linear-gradient(135deg,var(--b) 0 2.5px,#fbfaf7 2.5px 6px);box-shadow:inset 0 0 0 1.5px var(--b)}
+.g li b{position:absolute;left:50%;bottom:calc(var(--h) + 3px);transform:translateX(-50%);padding:0 2px;background:#e4ecf6;font-weight:600;font-variant-numeric:tabular-nums}.me li b{color:var(--blue)}
+.g svg{position:absolute;left:0;top:0;width:100%;height:var(--H);overflow:visible}.g path{fill:none;stroke:var(--act);stroke-width:2.5;vector-effect:non-scaling-stroke}
+.g s{position:absolute;left:82%;top:calc(var(--H)*.76 - 5px);border:5px solid transparent;border-left:9px solid var(--act);border-right:0}
+.dp{position:absolute;right:0;top:calc(var(--H)*.36);width:58%;text-align:center;color:#a3421f}.dp b{display:block;font-size:23px;font-weight:600}.me .dp{top:calc(var(--H)*.2);width:40%;color:var(--blue)}
+.nm{display:grid;grid-template-columns:repeat(5,1fr);margin-top:8px}.nm span{writing-mode:vertical-rl;justify-self:center;font-size:14px;color:#4c5665;white-space:nowrap}
+.br{position:relative;margin-top:10px!important;padding-top:11px;text-align:center;text-wrap:nowrap!important;color:#3f4957}.br::before{content:"";position:absolute;inset:0 3px auto;height:6px;border:1.5px solid var(--b);border-top:0}
+.me .br{color:var(--blue)}.g h5{margin-top:12px;font-size:19px;font-weight:600;text-align:center}.me h5{color:var(--blue)}.g small{font-size:15px;font-weight:400;color:#4c5665}
+@media(max-width:600px){.grp{gap:10px;--H:230px;font-size:13px}.g u{inset-inline:1px}.g li b{padding:0;font-size:12.5px}.dp b{font-size:18px}.g h5{font-size:16px}.g small{font-size:13px}.nm span{font-size:13px}.me .dp{width:42%;right:-3px;top:calc(var(--H)*.24)}.me .dp b{font-size:15px}.me .dp span{display:none}}
+.trio{display:grid;grid-template-columns:repeat(2,1fr);gap:24px 36px}
+.win .now u{background:var(--blue)}
+.trio h5{font-size:17px;font-weight:600;line-height:1.3;margin:0 0 6px}
+.trio .one .b{grid-template-columns:84px 1fr 40px;font-size:16px;min-height:27px}
+@media(max-width:700px){.front{height:370px;margin-left:24px;font-size:13.5px}.front small{left:-24px;font-size:13.5px}.front em{font-size:13.5px}.front em:last-of-type{transform:translateX(-68%)}.front s{display:none}.front span.us{font-size:20px;margin:-15px 0 0 -8px}.front span.pf{transform:translate(-50%,-100%) rotate(-14deg)}}
+@media(max-width:700px){.win{padding:20px 16px 18px}.trio{grid-template-columns:1fr;gap:18px}.trio .one .b{grid-template-columns:104px 1fr 40px;font-size:16px}.gain{grid-template-columns:1fr auto;gap:6px 14px}.gain>b{grid-column:1/-1}}
 @media(max-width:600px){.pair{grid-template-columns:1fr}}
 </style>
-<h2 id="results">Results</h2>
-<h3 id="robot">Five real-world tasks it was never trained on</h3>
-<p>We gave RoboRFM five requests on a robot setup that does not appear in its post-training data. There was no fine-tuning for the tasks or the arm. Pick a task, then click any thought to jump to that moment.</p>
+<h2 id="results"><i>02</i><span>With 3B active parameters, RoboRFM is on the <mark>Pareto frontier of open-weight RUAs</mark></span></h2>
+<p>RoboRFM-A2T turned 3.84 hours of demonstrations into 843 trajectories. We mixed in 2,276 agent rollouts, tool-use examples and auxiliary question answering, then fine-tuned Qwen4-35A3 on the mix to get RoboRFM.</p>
+
+<p>Averaged over all five settings, RoboRFM reaches 39.2%. Fast-RUA, the strongest 27B robot-use agent (RUA), reaches 36.2% with nine times as many active parameters.</p>
+<figure class="win" id="agents">
+  <p class="ax">Mean success (%)</p>
+  <div class="front" role="img" aria-label="Mean success against active parameters. RoboRFM reaches 39.2% with 3B active parameters, up from 25.5% for its base model. Fast-RUA reaches 36.2%, PEAR 18.3% and OpenETA 17.8% with 27B."><hr style="top:83.02%"><small style="top:83.02%">20</small><hr style="top:45.28%"><small style="top:45.28%">40</small><hr style="top:7.55%"><small style="top:7.55%">60</small><em style="left:8%">3B</em><em style="left:23.7%">6B</em><em style="left:46%">16B</em><em style="left:58%">27B</em><em style="left:91%">Proprietary</em><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M8 46.79L23.7 38.11L46 20.57L76 11.89"/><path stroke-dasharray="7 6" d="M76 11.89L91 7.55"/><path class="us" stroke-dasharray="6 5" d="M8 70.57L8 52.83"/></svg><span class="pf" style="left:69%;top:8.87%">Pareto frontier</span><i style="left:91%;top:7.55%"></i><i style="left:46%;top:20.57%"></i><i style="left:23.7%;top:38.11%"></i><i class="lo" style="left:8%;top:72.64%"></i><i class="lo" style="left:58%;top:52.45%"></i><i class="lo" style="left:58%;top:80.94%"></i><i class="lo" style="left:58%;top:86.23%"></i><i class="lo" style="left:58%;top:87.17%"></i><i class="us" style="left:8%;top:46.79%"></i><span style="right:0;top:21.51%">GPT-6 Astra <b>60.0</b></span><span style="right:0;top:32.08%">DeepSeek-V4.1-Flash<s>-1214 (A16B)</s> <b>53.1</b></span><span style="left:27%;top:41.32%">Qwen3.8-125B<s> (A6B)</s> <b>43.8</b></span><span style="left:calc(58% + 14px);top:52.45%">Fast-RUA <b>36.2</b></span><span style="left:calc(58% + 14px);top:77.92%">Qwen3.8-27B <b>21.1</b></span><span style="left:calc(58% + 14px);top:85.09%">PEAR <b>18.3</b></span><span style="left:calc(58% + 14px);top:92.26%">OpenETA <b>17.8</b></span><span style="left:calc(8% + 14px);top:72.64%">Qwen4-35A3 <b>25.5</b></span><span class="us" style="left:3%;top:30.57%">RoboRFM<br>39.2</span><span class="up" style="left:calc(8% + 12px);top:60.75%">+13.8 points</span></div>
+  <figcaption>Mean task success (%) over RoboDojo, LIBERO, RoboTwin and the two RoboCasa settings, by active parameters per token (log scale). LLM-based agents only.</figcaption>
+</figure>
+<h3>Outperforms 27B agents with a ninth of the active parameters</h3>
+<p>On RoboDojo, RoboTwin and both RoboCasa settings, it leads all three 27B robot-use agents.</p>
+<figure class="win"><div class="trio" id="trio"></div>
+<figcaption>Task success rate (%), each chart on its own scale. RoboRFM activates 3B parameters per token; the other agents activate 27B.</figcaption></figure>
+
+<h3>Outperforms GPT-6 Astra on RoboDojo, and its base model in every environment</h3>
+<p>RoboRFM improves on its base model, Qwen4-35A3, in every environment. On RoboDojo it nearly triples the base model’s success, from 8.3% to 23.8%, and passes the 22.5% published for GPT-6 Astra.</p>
+<figure class="win" id="robodojo">
+  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:#a9b4c4"></i>Base model (Qwen4-35A3)</span><span><i style="--c:var(--ink)"></i>GPT-6 Astra</span></div>
+  <div id="gain"></div>
+  <figcaption>Task success rate (%), all bars on the same scale; increases are in percentage points. RoboRFM and its base model use the same number of episodes on each benchmark: 84, 200, 250, 208 and 52. GPT-6 Astra’s score is its published one.</figcaption>
+</figure>
+
+<h2 id="generalization"><i>03</i><span>RoboRFM generalizes across environments and tasks, and is compatible with both harnesses</span></h2>
+<h3 id="ood">Generalizes to OOD scenarios, while PEAR and OpenETA do not</h3>
+<p>To compare agents fairly, we divide each score by GPT-6 Astra’s on the same benchmark. On out-of-distribution (OOD) benchmarks, which it never trained on, RoboRFM keeps <strong>78%</strong> of its LIBERO level. PEAR keeps 5% and OpenETA 6%.</p>
+<figure class="win rel"><div class="key"><span><i></i>Benchmarks in training</span><span><i class="ood"></i>Out of distribution (OOD)</span></div>
+<div class="grp" role="img" aria-label="Success relative to GPT-6 Astra. RoboRFM scores 65 on LIBERO, 106 on RoboDojo and 85 on RoboTwin, then 60 and 40 on the RoboCasa settings outside its training. PEAR falls from 97 on LIBERO to 9, 2 and 3 outside its training. OpenETA falls from 92 to 0, 3, 8 and 11."><em>GPT-6 Astra = 100</em><div class="g me"><ul><li style="--h:56.52%"><u></u><b>65</b></li><li style="--h:92.17%"><u></u><b>106</b></li><li style="--h:73.91%"><u></u><b>85</b></li><li class=ood style="--h:52.17%"><u></u><b>60</b></li><li class=ood style="--h:34.78%"><u></u><b>40</b></li></ul><p class="dp"><b>−22%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:60%">OOD <b>50%</b></p><h5>RoboRFM <small>3B</small></h5></div><div class="g"><ul><li style="--h:84.35%"><u></u><b>97</b></li><li style="--h:18.26%"><u></u><b>21</b></li><li class=ood style="--h:7.83%"><u></u><b>9</b></li><li class=ood style="--h:1.74%"><u></u><b>2</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 18.3C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−95%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:40%">OOD <b>5%</b></p><h5>PEAR <small>27B</small></h5></div><div class="g"><ul><li style="--h:80.00%"><u></u><b>92</b></li><li class=ood style="--h:0.00%"><u></u><b>0</b></li><li class=ood style="--h:2.61%"><u></u><b>3</b></li><li class=ood style="--h:6.96%"><u></u><b>8</b></li><li class=ood style="--h:9.57%"><u></u><b>11</b></li></ul><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20.5 22.6C24 54 36 75 82 76"/></svg><s></s><p class="dp"><b>−94%</b><span>on OOD</span></p><div class="nm"><span>LIBERO</span><span>RoboDojo</span><span>RoboTwin</span><span>RoboCasa</span><span>RoboCasa mobile</span></div><p class="br" style="margin-left:20%">OOD <b>6%</b></p><h5>OpenETA <small>27B</small></h5></div></div>
+<figcaption>Success relative to GPT-6 Astra (%). OOD shows the average over the benchmarks each agent never trained on, and the callout is the drop from its LIBERO level. Fast-RUA is left out because none of these benchmarks is outside its training.</figcaption></figure>
+
+<h3 id="robocasa">New environments: RoboCasa kitchens it has never seen</h3>
+<p>RoboCasa contributes no trajectories to training, so it is the <strong>out-of-distribution (OOD)</strong> test.</p>
+<p>In the non-mobile tasks, the arm works from a fixed position. RoboRFM completes <strong>87 of 208</strong> episodes (41.8%), up from 68 (32.7%) for its base model, a gain of <strong>9.1 points</strong>.</p>
+<figure class="casa"><div class="run"><div id="casa1"></div><video src="assets/video/casa-blender.mp4" poster="assets/img/casa-blender.jpg" width="512" height="512" muted loop playsinline controls preload="none" aria-label="Simulated kitchen: the arm picks food up from the counter and drops it into a blender"></video></div>
+<figcaption>Task success rate (%) on non-mobile tasks, 208 episodes per model. In the video, RoboRFM moves food from the counter to the blender.</figcaption></figure>
+
+<h3 id="mobile">New tasks: mobile manipulation, which training never showed</h3>
+<p>When a target is out of reach, the robot has to drive its base before it reaches out. Our training trajectories never show base control, yet RoboRFM completes <strong>14 of 52</strong> episodes (26.9%), up from 9 (17.3%), a gain of <strong>9.6 points</strong>.</p>
+<figure class="casa"><div class="run"><div id="casa2"></div><video src="assets/video/casa-fridge.mp4" poster="assets/img/casa-fridge.jpg" width="512" height="512" muted loop playsinline controls preload="none" aria-label="Simulated kitchen: the robot drives its base to an open fridge and pushes the door shut"></video></div>
+<figcaption>Task success rate (%) on mobile tasks, 52 episodes per model. In the video, RoboRFM drives to the fridge and pushes the door shut.</figcaption></figure>
+
+<h3 id="harness">Harnesses: one checkpoint works through two interfaces</h3>
+<p>An agent reaches the robot through an interface, called a harness. RoboX takes structured tool calls, and CaPtain runs Python code. PEAR and OpenETA do well on one and almost fail on the other. RoboRFM, trained on both, comes second on each.</p>
+<figure class="both"><table><thead><tr><th></th><th>CaPtain</th><th>RoboX</th><th>Works with</th></tr></thead><tbody>
+<tr class="hit"><th>RoboRFM</th><td class="ok">62.5</td><td class="ok">55.0</td><td>Both</td></tr><tr><th>OpenETA</th><td class="ok">64.5</td><td class="bad">2.0</td><td>CaPtain only</td></tr><tr><th>PEAR</th><td class="bad">2.5</td><td class="ok">68.0</td><td>RoboX only</td></tr><tr><th>Fast-RUA</th><td class="bad">18.5</td><td class="bad">17.0</td><td>Neither</td></tr></tbody></table>
+<figcaption>LIBERO success rate (%), 40 tasks per harness. Blue: above 50%. Orange: below 20%. PEAR’s RoboX score is provisional and counts pending trials as failures.</figcaption></figure>
+
+<h2 id="robot"><i>04</i><span>Real world: five tasks it never practiced, on a real robot</span></h2>
+<p>We gave the same checkpoint five requests on a Franka Research 3 arm, a setup that does not appear in its post-training data. There was no fine-tuning for the tasks or the arm. Pick a task, then click any thought to jump to that moment.</p>
 <div class="wide view" id="view">
   <div class="tabs" id="tabs" role="tablist" aria-label="Real-robot tasks"></div>
   <p class="ask" id="ask"></p>
   <div class="stage" id="panel" role="tabpanel">
-    <video id="ep" muted playsinline preload="metadata"></video>
+    <video id="ep" muted playsinline preload="none"></video>
     <div class="steps" id="steps" role="group" aria-label="Reasoning steps"></div>
   </div>
   <div class="lanes" id="lanes" aria-hidden="true"></div>
@@ -282,45 +436,7 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 <p><strong>It fills in what the request leaves out.</strong> Asked for a book related to a film starring Anne Hathaway, the model <button class="jump" data-j="books,5.5">recalls <em>The Devil Wears Prada</em></button> and picks the book marked “PRADA”. Asked to weigh the most sour fruit, it <button class="jump" data-j="weigh,4">settles on the lemon</button>. The drawer instruction can be read two ways, with the screwdriver ending up on the cabinet or inside the drawer. The model asks <button class="jump" data-j="drawer,6.5">why it would be told to close the drawer</button> if the tool stayed on top.</p>
 <p><strong>It notices when something did not work.</strong> The first grasp on the book comes up empty. RoboRFM <button class="jump" data-j="books,51">sees that the book stayed put</button>, reasons that the pads slipped off the top edge, and <button class="jump" data-j="books,55.5">goes in lower</button>. On the whiteboard, it <button class="jump" data-j="whiteboard,110">finds the G intact after two passes</button> and changes the height of the eraser.</p>
 <p><strong>It checks before calling a job finished.</strong> While drying the plate, the model lifts the tissue after each stroke and <button class="jump" data-j="plate,96.5">looks for water that remains</button>. Later it has to decide whether a dark patch is <button class="jump" data-j="plate,169.5">water or the plate’s own texture</button>, and views it from another angle.</p>
-<h3>RoboRFM beats its base model on every benchmark, even in unseen kitchens</h3>
-<p><strong>On RoboDojo, its 23.8% also outperforms GPT-6 Astra’s published 20.4%.</strong> LIBERO, RoboTwin and RoboDojo contribute trajectories to training. RoboCasa contributes none, so it is the <strong>out-of-distribution (OOD)</strong> test. RoboRFM completes <strong>23 of 52</strong> non-mobile tasks there, up from 16. The mobile tasks also need the robot to drive its base, which our trajectories never show.</p>
-<figure>
-  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:var(--mute)"></i>Base model (Qwen4-35A3)</span></div>
-  <div id="base"></div>
-  <div class="astra" id="astra"></div>
-  <figcaption>Task success rate (%), with RoboRFM’s gain over the base model in percentage points beside each benchmark. RoboRFM and its base use the same harness and the same number of episodes in each row. The mobile gain is a single episode.</figcaption>
-</figure>
-<figure class="casa">
-  <div class="run">
-    <div><video src="assets/video/casa-blender.mp4" poster="assets/img/casa-blender.jpg" width="512" height="512" muted loop playsinline controls preload="metadata" aria-label="Simulated kitchen: the arm picks food up from the counter and drops it into a blender"></video><p><b>Non-mobile</b>Move food from the counter to the blender.</p></div>
-    <div><video src="assets/video/casa-fridge.mp4" poster="assets/img/casa-fridge.jpg" width="512" height="512" muted loop playsinline controls preload="metadata" aria-label="Simulated kitchen: the robot drives its base to an open fridge and pushes the door shut"></video><p><b>Mobile</b>Drive to the fridge and push the door shut.</p></div>
-  </div>
-  <figcaption>RoboRFM in RoboCasa kitchens it never trained on, with one successful run of each kind.</figcaption>
-</figure>
-<section class="small" aria-labelledby="agents-title">
-  <h3 id="agents-title"><strong>3B</strong> <span>active parameters are enough for RoboRFM to outperform previous 27B robot-use agents</span></h3>
-  <div class="use">
-    <div><b>RoboRFM</b><span>3B of 35B active</span></div>
-    <div class="dots" id="d1" aria-hidden="true"></div>
-    <div><b>Fast-RUA, PEAR, OpenETA</b><span>all 27B active, each</span></div>
-    <div class="dots" id="d2" aria-hidden="true"></div>
-  </div>
-  <p>One square is 1 billion parameters. Filled squares are active for each token.</p>
-</section>
-<p>RoboRFM scores higher than <strong>all three 27B agents</strong> on RoboDojo, RoboTwin and both RoboCasa splits.</p>
-<figure>
-  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM <span style="color:var(--soft)">(3B active)</span></span><span><i style="--c:var(--mute)"></i>Open agents <span style="color:var(--soft)">(27B each)</span></span></div>
-  <div class="vs" id="agents"></div>
-  <figcaption>Task success rate (%) by benchmark. RoboRFM runs with RoboX; the other agents run with their own native interfaces. Episode counts differ: 42 to 52 per benchmark for RoboRFM, 52 to 250 for the other open agents.</figcaption>
-</figure>
-<h3 id="harness">RoboRFM holds up on two harnesses, while two of the three agents do not</h3>
-<p>A harness is the interface between a model and the robot. RoboX takes structured tool calls, and CaPtain takes Python code run in a live session. The same RoboRFM checkpoint solves more than half of the LIBERO tasks on either one.</p>
-<p>Moved from their own interface to CaPtain, Fast-RUA drops from 89.5% to 18.5% and PEAR from 78.0% to 2.5%. OpenETA holds up, going from 74.0% to 64.5%, two points above RoboRFM.</p>
-<figure>
-  <div class="key"><span><i style="--c:var(--blue)"></i>RoboRFM</span><span><i style="--c:var(--mute)"></i>Base model (Qwen4-35A3) and other agents</span></div>
-  <div id="harnesses"></div>
-  <figcaption>LIBERO success rate (%), grouped by harness. Compare scores within a group. RoboRFM’s training data includes both harnesses; we have not yet confirmed which harnesses the other agents saw in training. CaPtain scores use 40 tasks each. RoboX scores use 40 episodes; results for the other agents on RoboX will follow with the updated paper. The own-interface scores quoted in the text use 200.</figcaption>
-</figure>
+
 
 <style>
 .duo{display:grid;grid-template-columns:1fr 1fr;gap:32px}
@@ -330,15 +446,31 @@ h1{font-size:clamp(60px,9vw,88px);font-weight:600;letter-spacing:-.03em;line-hei
 .duo .hi{fill:var(--ink);font-weight:600}
 @media(max-width:600px){.duo{grid-template-columns:1fr}}
 </style>
-<h2 id="findings">Findings</h2>
-<h3>Closed-loop failure recovery adds 5.8 points in unseen kitchens</h3>
-<p>A demonstration with a missed grasp looks like one to delete. We kept the miss and the correction that followed, so the model sees the whole closed loop: act, notice the failure, try again. Adding those recovery trajectories to a rollout-only baseline solved three more of the 52 non-mobile RoboCasa tasks. Adding general trajectories instead solved seven more.</p>
-<figure><div id="recover"></div><figcaption>RoboCasa non-mobile success rate (%), 52 episodes per row. Each type of trajectory is added to the baseline separately.</figcaption></figure>
-<h3>Late in training, reasoning gets 30% shorter and success still rises</h3>
-<p>Early in training the model does worse than when it started. Then its reasoning expands to about 3,000 tokens per turn and success recovers. From step 200 to step 541 the reasoning shrinks again, yet the model solves four more of the same 40 LIBERO tasks.</p>
+<h2 id="findings"><i>05</i><span>What training taught us</span></h2>
+<h3>Model-compatible reasoning works better</h3>
+<p>The model did not learn a short style: trained on one-sentence reasons of about 40 tokens, it still writes 2,137 per turn. Trained to reason as an agent does, it writes 22.7% fewer, does better on RoboTwin and matches on RoboCasa.</p>
+<figure><table><thead><tr><th></th><th>One-sentence reason</th><th>Agent-style reasoning</th></tr></thead><tbody>
+<tr><th>Reasoning tokens per turn, in training</th><td>39.5</td><td>240.2</td></tr>
+<tr><th>Reasoning tokens per turn, at inference</th><td>2,137</td><td><b>1,652</b></td></tr>
+<tr><th>RoboTwin success</th><td>44.0%</td><td><b>48.0%</b></td></tr>
+<tr><th>RoboCasa success</th><td>29.8%</td><td>29.8%</td></tr></tbody></table>
+<figcaption>RoboTwin has 50 episodes and RoboCasa 104.</figcaption></figure>
+<h3>Failure recovery and multi-source action demonstrations help</h3>
+<p>We kept demonstrations with missed grasps, including the correction that follows, so the model sees the whole loop: act, notice the failure, try again. Trained on these recovery trajectories alone, the base model gains 8.0 points on RoboTwin and 9.6 on mobile RoboCasa tasks.</p>
+<p>Different sources help in different places. Multi-source trajectories add the most on non-mobile RoboCasa tasks, 9.6 points. The full mixture, which adds agent rollouts and auxiliary data, beats the base model on every row.</p>
+<figure class="both mix"><table><thead><tr><th></th><th>Base model</th><th>Recovery only</th><th>Multi-source only</th><th>Full mixture</th></tr></thead><tbody>
+<tr><th>RoboTwin</th><td>40.0</td><td class="ok">48.0<sub>+8.0</sub></td><td class="ok">42.0<sub>+2.0</sub></td><td class="ok">54.0<sub>+14.0</sub></td></tr>
+<tr><th>RoboCasa</th><td>30.8</td><td class="ok">32.7<sub>+1.9</sub></td><td class="ok">40.4<sub>+9.6</sub></td><td class="ok">44.2<sub>+13.4</sub></td></tr>
+<tr><th>RoboCasa mobile</th><td>17.3</td><td class="ok">26.9<sub>+9.6</sub></td><td class="ok">25.0<sub>+7.7</sub></td><td class="ok">26.9<sub>+9.6</sub></td></tr></tbody></table>
+<figcaption>Success rate (%). Blue: above the base model. Small figures: change from the base model, in percentage points. Each mix is fine-tuned separately from the base model. These comparisons use fewer episodes than the main results, so the numbers differ slightly.</figcaption></figure>
+<h3>It learns to check its own work</h3>
+<p>As training goes on, RoboRFM looks more and moves less. After an action, it is far more likely to look at the result before doing anything else.</p>
+<figure><div class="key"><span><i style="--c:var(--mute)"></i>Before training</span><span><i style="--c:var(--blue)"></i>After training</span></div><div id="check"></div>
+<figcaption>The first row is the chance that the turn after an action asks for an observation or a crop. The other rows are shares of all tool calls. All in %, on 40 LIBERO tasks.</figcaption></figure>
+<h3>Reasoning efficiency improves with training</h3>
+<p>From step 200 to step 541, reasoning per turn shrinks by 30% and total output by 36%, yet the model solves four more of the same 40 LIBERO tasks. Before that, success first drops below the base model, then recovers as reasoning grows to about 3,000 tokens per turn.</p>
 <figure><div class="duo"><div><h4>Reasoning tokens per turn (mean)</h4><div id="c1"></div></div><div><h4>LIBERO success rate (%)</h4><div id="c2"></div></div></div>
 <figcaption>Five checkpoints on the same 40 LIBERO tasks with RoboX. The horizontal axis is the training step; 0 is the base model.</figcaption></figure>
-<p>What it does with its turns changes as well. Camera crops grow from 14.3% to 24.1% of tool calls while direct actions fall from 54.9% to 44.8%. By the end of training, RoboRFM looks more and moves less.</p>
 
 <style>
 .grow{position:relative;height:280px;border-bottom:1px solid var(--line);font-size:16px;line-height:1.35}
@@ -357,23 +489,22 @@ pre{position:relative;background:var(--panel);border:1px solid var(--line);borde
 #copy:hover{border-color:var(--ink)}
 footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 </style>
-<h2 id="next">What comes next</h2>
-<h3>From four hours to thirty thousand</h3>
-<p>We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboRFM has learned from 3.85 of them.</p>
+<h2 id="next"><i>06</i><span>From 3.84 hours to 30,000: scaling embodied agents has only just begun</span></h2>
+<p>We estimate that roughly 30,000 hours of robot demonstrations already exist. RoboRFM has learned from 3.84 of them.</p>
 <figure>
-  <div role="img" aria-label="RoboCasa success rate against demonstration hours. Measured: 30.8% for the base model and 44.2% for RoboRFM at 3.85 hours. An illustrative dashed curve continues to the roughly 30,000 hours available">
+  <div role="img" aria-label="RoboCasa success rate against demonstration hours. Measured: 32.7% for the base model and 41.8% for RoboRFM at 3.84 hours. An illustrative dashed curve continues to the roughly 30,000 hours available">
     <div class="grow">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 69.2L11.7 55.8C45 53 60 36 89.5 26V100H0Z" fill="#e4ecf6"/><path d="M0 69.2L11.7 55.8" fill="none" stroke="#1a5fb4" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M11.7 55.8C45 53 60 36 89.5 26" fill="none" stroke="#1a5fb4" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg>
-      <b class="now" style="left:0;top:69.2%;border-color:var(--mute);background:var(--mute)"></b><b class="now" style="left:11.7%;top:55.8%"></b><b style="left:89.5%;top:26%"></b>
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 67.3L11.7 58.2C45 55 60 36 89.5 26V100H0Z" fill="#e4ecf6"/><path d="M0 67.3L11.7 58.2" fill="none" stroke="#1a5fb4" stroke-width="2.5" vector-effect="non-scaling-stroke"/><path d="M11.7 58.2C45 55 60 36 89.5 26" fill="none" stroke="#1a5fb4" stroke-width="2.5" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/></svg>
+      <b class="now" style="left:0;top:67.3%;border-color:var(--mute);background:var(--mute)"></b><b class="now" style="left:11.7%;top:58.2%"></b><b style="left:89.5%;top:26%"></b>
       <span style="left:0;top:0;color:var(--soft)">RoboCasa success rate</span>
-      <span style="left:0;top:81%;padding-left:8px"><strong style="display:inline">30.8%</strong> base model</span>
-      <span style="left:17%;top:60%"><strong>44.2% at 3.85 h</strong>RoboRFM today</span>
+      <span style="left:0;top:81%;padding-left:8px"><strong style="display:inline">32.7%</strong> base model</span>
+      <span style="left:17%;top:62%"><strong>41.8% at 3.84 h</strong>RoboRFM today</span>
       <span style="right:0;top:0;text-align:right"><strong>About 30,000 h</strong>already recorded</span>
     </div>
     <div class="hours"><span style="left:0">0</span><span style="left:20%">10</span><span style="left:40%">100</span><span style="left:60%">1,000</span><span style="left:80%">10,000</span><span style="left:100%">100,000</span></div>
     <div class="unit">Hours of demonstrations, log scale after 0</div>
   </div>
-  <figcaption>RoboCasa non-mobile tasks (OOD, 52 episodes) as an example. The two filled points are measured; RoboRFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.</figcaption>
+  <figcaption>RoboCasa non-mobile tasks (OOD, 208 episodes) as an example. The two filled points are measured; RoboRFM’s gain comes from the full training mixture, including agent rollouts. There are roughly 7,800 times more demonstrations to learn from. The dashed curve illustrates the direction we expect; it is not a measured result or a forecast.</figcaption>
 </figure>
 <p>Different people solve the same task differently. After a slip, one demonstrator moves the grasp point and another steadies the object with a second hand. Our next step is to scale A2T across many more demonstrators so the model can learn from that variety.</p>
 <p>Demonstrations also set a ceiling. We plan to use RoboRFM as the starting point for reinforcement learning, so that it can improve through its own attempts and corrections, and spend long reasoning only on the decisions that need it.</p>
@@ -381,9 +512,9 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 <h2 id="cite">Citation</h2>
 <!-- CITATION: update author, year and venue at release -->
 <pre id="bib">@misc{roborfm2026,
-  title  = {RoboRFM: Post-Training a Robotic Foundation Model
-            by Turning Action Demonstrations into Agentic
-            Trajectories with Reasoning},
+  title  = {RoboRFM: An Open-Weight Model that Learns
+            Robot-Use Capabilities from Action
+            Demonstrations},
   author = {Anonymous},
   year   = {2026}
 }</pre>
@@ -396,24 +527,19 @@ footer{margin-top:88px;padding:24px 0 56px;border-top:1px solid var(--line);font
 {
 // ---------- All reported numbers live here ----------
 const PAIRS = [ // name, detail, base %, RoboRFM %
-  ['LIBERO, CaPtain','40 episodes',22.5,62.5],
-  ['LIBERO, RoboX','40 episodes',42.5,55.0],
-  ['RoboTwin 2.0','50 episodes',40.0,54.0],
-  ['RoboDojo','42 episodes',11.9,23.8],
-  ['RoboCasa','OOD, 52 episodes',30.8,44.2],
-  ['RoboCasa mobile','OOD, 52 episodes',17.3,19.2]];
+  ['LIBERO','200 episodes',29.0,52.0],
+  ['RoboTwin 2.0','250 episodes',40.0,51.6],
+  ['RoboDojo','84 episodes',8.3,23.8],
+  ['RoboCasa','OOD, 208 episodes',32.7,41.8],
+  ['RoboCasa mobile','OOD, 52 episodes',17.3,26.9]];
 const AGENTS = ['RoboRFM','Fast-RUA','PEAR','OpenETA'];
 const BENCH = [ // name, note, scores in AGENTS order
   ['RoboDojo','',[23.8,16.7,4.8,0.0]],
-  ['RoboTwin 2.0','',[54.0,41.2,5.6,1.6]],
-  ['RoboCasa','',[44.2,24.0,1.4,5.8]],
-  ['RoboCasa mobile','',[19.2,9.6,1.9,7.7]]];
-const ASTRA=20.4; // GPT-6 Astra, published, RoboDojo only
-const HARNESS=[ // harness, [agent, detail, LIBERO %], highest first
-  ['CaPtain',[['OpenETA','',64.5],['RoboRFM','',62.5],['Base model','',22.5],['Fast-RUA','',18.5],['PEAR','',2.5]]],
-  ['RoboX',[['RoboRFM','',55.0],['Base model','',42.5]]],
-  ];
-const RECOVER = [['Baseline','agent rollouts and QA, 14/52',26.9],['With recovery trajectories','17/52',32.7],['With general trajectories','21/52',40.4]];
+  ['RoboTwin 2.0','',[51.6,41.2,5.6,1.6]],
+  ['RoboCasa','',[41.8,24.0,1.4,5.8]],
+  ['RoboCasa mobile','',[26.9,9.6,1.9,7.7]]];
+const ASTRA=22.5; // GPT-6 Astra, published, RoboDojo only
+const CHECK=[['Looks right after acting',38.4,59.3],['Camera crops',14.3,24.1],['Direct actions',54.9,44.8]];
 const STEPS=[0,100,200,350,541], COT=[1186,1318,3030,2481,2111], SUCC=[42.5,22.5,45,37.5,55];
 const CHAPTERS=[['Goal',0],['Question',5.5],['Data',20],['Method',34.5],['Results',62],['Potential',88]];
 const TASKS=[ // key, tab label, instruction
@@ -448,6 +574,13 @@ $('chap').onclick=e=>{const b=e.target.closest('button');if(b){film.currentTime=
 film.addEventListener('timeupdate',()=>{let k=0;CHAPTERS.forEach((c,i)=>{if(film.currentTime>=c[1])k=i});
   [...$('chap').children].forEach((b,i)=>b.setAttribute('aria-current',i===k))});
 
+// Contents list
+{const L=[...document.querySelectorAll('#toc a')],H=L.map(a=>document.querySelector(a.hash));
+const mark=()=>{let k=-1;H.forEach((h,i)=>{if(h.getBoundingClientRect().top<innerHeight*.35)k=i});if(scrollY+innerHeight>document.documentElement.scrollHeight-60)k=H.length-1;
+  L.forEach((a,i)=>i===k?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))};
+addEventListener('scroll',mark,{passive:true});mark();
+$('toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();document.querySelector(a.hash).scrollIntoView({behavior:still?'auto':'smooth'})}}
+
 // Episode viewer
 const ep=$('ep'),steps=$('steps'),lanes=$('lanes'),tabs=$('tabs');
 const LANE=[['Observe','--obs'],['Crop','--crop'],['Geometry','--geo'],['Act','--act']];
@@ -466,6 +599,7 @@ const load=(k,at=0,play=true)=>{
     draw();
     $('count').textContent=`${T.steps.length} reasoning steps`;
   }
+  if(play&&!ep.readyState)ep.play().catch(()=>{});
   const go=()=>{ep.playbackRate=rate;if(at)ep.currentTime=at+.05;tick();if(play)ep.play().catch(()=>{})};
   ep.readyState?go():ep.addEventListener('loadedmetadata',go,{once:true});
 };
@@ -497,21 +631,25 @@ load('whiteboard',0,false);auto(ep,.5);
 
 // Charts
 const pair=(n,d,bars)=>`<div class="pair"><div>${n}<small>${d}</small></div><div>${bars}</div></div>`;
-const dojo=PAIRS.find(p=>p[0]==='RoboDojo');
-$('astra').innerHTML='<h4>RoboRFM outperforms GPT-6 Astra on RoboDojo</h4>'+[['RoboRFM',dojo[3]],['GPT-6 Astra',ASTRA],['Base model',dojo[2]]].map(([n,v],i)=>`<div class="r${i?'':' us'}"><span>${n}</span><u style="width:${v/dojo[3]*100}%"></u><span>${f1(v)}%</span></div>`).join('')+'<p>RoboRFM and its base model use 42 episodes; 18 of RoboRFM’s are not yet evaluated and count as failures. GPT-6 Astra’s 20.4% is its published score under the official protocol.</p>';
-$('base').innerHTML=PAIRS.filter(p=>p!==dojo).map(([n,d,a,b])=>(n==='RoboCasa'?`<div class="ood"><h4>Out of distribution (OOD): <b>+${(b-a).toFixed(1)} points</b> over the base model</h4><p>On non-mobile tasks, in kitchens it never saw in training.</p>`:'')+pair(n,`${d}<small style="color:var(--ink);font-weight:600">+${(b-a).toFixed(1)} points</small>`,bar(b,1,70)+bar(a,0,70))).join('')+'</div>';
-$('harnesses').innerHTML=HARNESS.map(([h,rows])=>`<div class="rig"><h4>${h}</h4>${rows.map(([n,d,v])=>pair(n,d,bar(v,n==='RoboRFM'))).join('')}</div>`).join('');
-$('recover').innerHTML=RECOVER.map(([n,d,v],i)=>pair(n,d,bar(v,i,70))).join('');
+const rank=(name,extra=[])=>{const v=BENCH.find(x=>x[0]===name)[2]; // every score for one benchmark, highest first
+  return [...AGENTS.map((n,i)=>[n,v[i]]),['Base model',PAIRS.find(x=>x[0]===name)[2]],...extra].sort((p,q)=>q[1]-p[1])};
+const one=(id,name,extra)=>{const w=rank(name,extra);$(id).className='one';
+  $(id).innerHTML=w.map(([n,v])=>`<div class="b${n==='RoboRFM'?' us':n==='GPT-6 Astra'?' gpt':''}"><span>${n}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')};
+
+$('gain').innerHTML=['RoboDojo','LIBERO','RoboTwin 2.0','RoboCasa','RoboCasa mobile'].map((n,i)=>{const[,,a,b]=PAIRS.find(p=>p[0]===n),w=(v,c)=>`<div class="b ${c}"><u style="width:${v/60*100}%"></u><span>${f1(v)}</span></div>`,up=(l,v)=>`<dt>${l}</dt><dd>+${(b-v).toFixed(1)}</dd>`;
+  return `<div class="gain${i?'':' lead'}"><b>${n}</b><div>${w(b,'us')}${i?'':w(ASTRA,'gpt')}${w(a,'')}</div><dl>${i?'':up('vs. GPT-6 Astra',ASTRA)}${up('vs. base model',a)}</dl></div>`}).join('');
+$('trio').innerHTML=['RoboDojo','RoboTwin 2.0','RoboCasa','RoboCasa mobile'].map(n=>{const w=BENCH.find(x=>x[0]===n)[2].map((v,i)=>[AGENTS[i],v]).sort((p,q)=>q[1]-p[1]);
+  return `<div><h5>${n}</h5><div class="one">${w.map(([a,v])=>`<div class="b${a==='RoboRFM'?' us':''}"><span>${a}</span><u style="width:${v/w[0][1]*100}%"></u><span>${f1(v)}</span></div>`).join('')}</div></div>`}).join('');
+$('check').innerHTML=CHECK.map(([n,a,b])=>`<div class="pair"><div>${n}</div><div>${bar(a,0,70)}${bar(b,1,70)}</div></div>`).join('');
+one('casa1','RoboCasa');one('casa2','RoboCasa mobile');
 const dots=(n,on,c)=>Array.from({length:n},(_,k)=>`<i class="${k<on?'on':''}" style="--on:${c}"></i>`).join('');
-$('d1').innerHTML=dots(35,3,'var(--blue)');$('d2').innerHTML=dots(27,27,'#a39d90');
-$('agents').innerHTML=BENCH.map(([n,d,v])=>{const rows=AGENTS.map((a,i)=>[a,v[i]]);
-  return pair(n,d,rows.map(([a,s],i)=>`<div class="b${i?'':' us'}"><span>${a}</span><u style="width:${s/60*100}%"></u><span>${f1(s)}</span></div>`).join(''))}).join('');
+
 const line=(id,vals,max,fmt)=>{const W=340,H=190,x=s=>18+s/541*(W-46),y=v=>H-24-v/max*(H-52);
   $(id).innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${STEPS.map((s,i)=>'step '+s+': '+fmt(vals[i])).join(', ')}"><line x1="0" x2="${W}" y1="${H-24}" y2="${H-24}" stroke="#dcd8ce"/><polyline fill="none" stroke="#1a5fb4" stroke-width="2" stroke-linejoin="round" points="${STEPS.map((s,i)=>x(s)+','+y(vals[i])).join(' ')}"/>${STEPS.map((s,i)=>`<circle cx="${x(s)}" cy="${y(vals[i])}" r="4.5" fill="#1a5fb4" stroke="#fbfaf7" stroke-width="2"/><text class="${i>1&&i!==3?'hi':''}" x="${x(s)}" y="${y(vals[i])+(vals[i]<(vals[i-1]??0)&&vals[i]<(vals[i+1]??1e9)||vals[i+1]>vals[i]*1.9?21:-11)}" text-anchor="middle">${fmt(vals[i])}</text><text x="${x(s)}" y="${H-5}" text-anchor="middle">${s}</text>`).join('')}</svg>`};
 line('c1',COT,3300,n=>n.toLocaleString('en-US'));line('c2',SUCC,62,n=>String(n));
 
 // Pipeline pictures: ask again if one fails to load
-for(const i of document.querySelectorAll('.a2t img')){let n=0;
+for(const i of document.querySelectorAll('.a2t img,.gap img')){let n=0;
   const again=()=>{if(n<3)setTimeout(()=>{i.src=i.getAttribute('src')},800*++n)};
   i.addEventListener('error',again);if(i.complete&&!i.naturalWidth)again()}
 
